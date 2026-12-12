@@ -77,6 +77,96 @@ img.docimg{max-width:100%;height:auto;border:1px solid var(--line,#e5e5e5);borde
 .docview .pre{white-space:pre-wrap;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
 .docview .pghead{font-weight:700;font-size:13px;color:var(--muted,#777);border-top:1px solid var(--line,#e5e5e5);margin-top:14px;padding-top:8px}
 .docview .tw{overflow-x:auto}.docview table.doc td{font-size:13px;padding:3px 6px;border:1px solid var(--line,#e5e5e5)}
+/* ===== game layer ===== */
+[data-accent=emerald]{--accent:#059669;--accent-soft:#e3f5ec}[data-theme=dark][data-accent=emerald]{--accent:#34d399;--accent-soft:#12332a}
+[data-accent=violet]{--accent:#7c3aed;--accent-soft:#efe9fd}[data-theme=dark][data-accent=violet]{--accent:#a78bfa;--accent-soft:#2a2144}
+[data-accent=rose]{--accent:#e11d48;--accent-soft:#fde8ee}[data-theme=dark][data-accent=rose]{--accent:#fb7185;--accent-soft:#3d1b25}
+[data-accent=amber]{--accent:#b45309;--accent-soft:#fdf2e0}[data-theme=dark][data-accent=amber]{--accent:#fbbf24;--accent-soft:#3a2c10}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.center{text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+/* rank badge */
+.rk{position:relative;width:var(--s);height:var(--s);flex:0 0 var(--s);display:inline-grid;place-items:center}
+.rk.glow{filter:drop-shadow(0 0 calc(var(--s)*.12) var(--a))}
+.rk-hex,.rk-frame{position:absolute;clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%)}
+.rk-hex{inset:calc(var(--s)*.06);background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center}
+.rk-in{width:78%;height:78%;clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);background:linear-gradient(135deg,var(--b),var(--a));display:grid;place-items:center;position:relative;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.rk-in::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.75) 0,rgba(255,255,255,.15) 38%,rgba(255,255,255,0) 40%)}
+.rk-in::after{content:"";position:absolute;inset:6%;clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);border:0;box-shadow:inset 0 0 0 calc(var(--s)*.03) rgba(255,255,255,.55)}
+.rk-in span{position:relative;z-index:1;font-weight:900;font-size:calc(var(--s)*.34);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.rk-frame{inset:0}.fr-silver .rk-frame{background:linear-gradient(135deg,#f8fafc,#94a3b8,#e2e8f0)}.fr-gold .rk-frame{background:linear-gradient(135deg,#fde68a,#b45309,#fcd34d)}
+.fr-rainbow .rk-frame{background:conic-gradient(#f43f5e,#f59e0b,#eab308,#22c55e,#06b6d4,#6366f1,#d946ef,#f43f5e);animation:huey 4s linear infinite}
+@keyframes huey{to{filter:hue-rotate(360deg)}}
+.rk.unr svg{display:block}
+.bigbadge{cursor:pointer;user-select:none}
+.rankchip{display:flex;gap:10px;align-items:center;padding:8px;margin:0 0 10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;text-decoration:none!important}
+.rc-name{font-weight:800;font-size:14px}.rc-xp{font-size:12px;color:var(--muted)}.rc-title{font-size:12px;font-style:italic;color:var(--accent);font-weight:600}
+.popbadge{margin:8px 0}
+.prof{display:flex;gap:24px;flex-wrap:wrap;align-items:center}.prof input{font-size:18px;font-weight:700;width:100%;max-width:340px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:12px 0}.stat{padding:12px;margin:0}.stat .sv{font-size:22px;font-weight:800}
+.achgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.ach{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card);opacity:.6;filter:grayscale(1)}
+.ach.got{opacity:1;filter:none}.ach.hard{border:2px solid #d4a017}.ach .ai{font-size:28px;line-height:1}
+.achbig{font-size:60px;margin:6px 0}.achbig.hard{filter:drop-shadow(0 0 10px #f5c542)}
+.ladder .lrow{display:flex;align-items:center;gap:12px;padding:6px 8px;border-radius:10px}.ladder .lrow.cur{background:var(--accent-soft);outline:2px solid var(--accent)}.ladder .lrow.locked{opacity:.45;filter:grayscale(.8)}
+.ladder b{min-width:100px}.pips{display:flex;gap:4px}.pips i{width:12px;height:12px;border-radius:50%;border:2px solid var(--muted)}.pips i.on{background:var(--accent);border-color:var(--accent)}
+.split{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--code)}.split i{display:block;height:100%}
+/* toasts + pop-ups */
+.toasts{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;z-index:90;pointer-events:none}
+.toast2{background:var(--text);color:var(--bg);padding:8px 14px;border-radius:10px;font-size:14px;box-shadow:var(--shadow);animation:tin .2s ease}.toast2.out{opacity:0;transition:opacity .3s}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}}
+.gpop{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:95;animation:tin .2s ease;width:max-content;max-width:94vw}.gpop.big{top:12vh}.gpop.out{opacity:0;transition:opacity .25s}
+.gpop-card{background:var(--card);color:var(--text);border-radius:18px;padding:22px 26px;max-width:min(420px,92vw);box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:center;animation:popin .35s cubic-bezier(.2,1.4,.4,1)}
+.gpop.big .gpop-card{border:2px solid var(--accent)}
+@keyframes popin{from{transform:scale(.6);opacity:0}}
+.cbanner{position:fixed;top:30%;left:50%;transform:translate(-50%,-50%);z-index:92;pointer-events:none;font-size:clamp(26px,6vw,52px);font-weight:900;color:#fff;background:var(--c);padding:10px 26px;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.3);white-space:nowrap;animation:bann 1.7s ease forwards;text-align:center}
+@keyframes bann{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}15%{transform:translate(-50%,-50%) scale(1.1);opacity:1}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%)}}
+/* combo meter */
+.meter{position:fixed;left:272px;bottom:16px;z-index:50;background:var(--card);border:2px solid var(--mc,var(--line));border-radius:16px;padding:10px 12px;min-width:200px;box-shadow:var(--shadow);font-size:13px}
+.meter.hidden{display:none}
+.meter .m-top{display:flex;align-items:center;gap:8px}.m-flame{font-size:26px}.m-num{font-size:34px;font-weight:900;color:var(--mc);line-height:1;display:inline-block}
+.m-mult{background:var(--mc);color:#fff;border-radius:99px;padding:2px 8px;font-weight:800;font-size:13px}.m-snd{margin-left:auto;border:0;background:none;font-size:16px;cursor:pointer}
+.m-lbl{font-weight:800;color:var(--mc);text-transform:uppercase;font-size:11px;letter-spacing:.06em}.m-bar{height:6px;margin:6px 0 4px}.m-sub{font-size:12px}.m-sess{color:var(--accent)}
+.m-num.pop{animation:mpop .35s cubic-bezier(.2,1.6,.4,1)}@keyframes mpop{40%{transform:scale(1.5)}}
+.meter.shake{animation:shake .45s}@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.meter.lv-fire{box-shadow:0 0 18px var(--mc),var(--shadow)}.flick{display:inline-block;animation:flick .5s infinite alternate}@keyframes flick{from{transform:scale(1) rotate(-4deg)}to{transform:scale(1.15) rotate(4deg)}}
+.meter.lv-leg{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(#f43f5e,#f59e0b,#eab308,#22c55e,#06b6d4,#6366f1,#d946ef,#f43f5e) border-box}
+.meter.sk-neon{background:#0b0b1a;color:#e0e7ff;border-color:#22d3ee;box-shadow:0 0 14px #22d3ee,inset 0 0 10px rgba(34,211,238,.3)}.meter.sk-neon .m-num{text-shadow:0 0 10px var(--mc)}
+.meter.sk-pixel{border-radius:0;border:4px solid #111;font-family:ui-monospace,Menlo,monospace;background:#fef9c3;color:#111;box-shadow:4px 4px 0 #111}
+.meter.sk-ice{background:linear-gradient(135deg,rgba(224,242,254,.92),rgba(186,230,253,.85));color:#0c4a6e;border-color:#7dd3fc;backdrop-filter:blur(6px)}
+.meter.sk-gold{background:linear-gradient(135deg,#fde68a,#d97706);color:#422006;border-color:#b45309}.meter.sk-gold .m-sess{color:#422006}
+.meter.mini{position:static;min-width:0;display:inline-flex;gap:6px;align-items:center;padding:6px 10px}.meter.mini .m-num{font-size:22px}
+.floatup{position:fixed;z-index:93;pointer-events:none;font-weight:900;font-size:22px;transform:translateX(-50%);animation:fup 1s ease-out forwards;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+@keyframes fup{to{transform:translate(-50%,-70px);opacity:0}}
+.spark{position:fixed;width:7px;height:7px;border-radius:50%;z-index:93;pointer-events:none;animation:spk .65s ease-out forwards}
+@keyframes spk{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+/* calculator */
+.calcbtn{position:fixed;right:18px;bottom:18px;z-index:55;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:24px;box-shadow:var(--shadow);cursor:pointer}
+.calc{position:fixed;z-index:70;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.25);flex-direction:column;overflow:hidden;resize:both;min-width:240px;min-height:300px}
+.cbar{display:flex;align-items:center;padding:8px 10px;background:var(--side);cursor:move;touch-action:none;user-select:none}.cx{margin-left:auto;border:0;background:none;font-size:22px;cursor:pointer;color:var(--text)}
+.cscreen{padding:8px 10px}.cin{width:100%;font-size:20px;font-family:ui-monospace,Menlo,monospace;text-align:right}.cprev{text-align:right;color:var(--muted);min-height:20px;font-family:ui-monospace,Menlo,monospace}
+.chist{display:flex;flex-wrap:wrap;gap:4px;padding:0 10px;max-height:52px;overflow:auto}.chist button{border:1px solid var(--line);background:var(--code);border-radius:6px;font-size:11px;padding:2px 6px;cursor:pointer;color:var(--text);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cpad{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:8px 10px 10px}
+.cb{border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);font-size:14px;cursor:pointer;min-height:30px}.cb.num{background:var(--code);font-weight:700}.cb.op{color:var(--accent);font-weight:800}.cb.eq{background:var(--accent);color:#fff;font-weight:800;grid-column:span 2}
+.calc.lcd .cscreen{background:#9fb08a}.calc.lcd .cin{background:#b5c4a1;color:#1d2a12;border-color:#5f6f4b;font-family:'Courier New',monospace}.calc.lcd .cprev{color:#2f3d22}
+.lcdprev{background:#b5c4a1;color:#1d2a12;font-family:'Courier New',monospace;padding:6px 10px;border-radius:6px;font-weight:700}
+/* casino / market / shop */
+.wallet{display:flex;flex-wrap:wrap;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:6px}.wallet .seg a{border-radius:0}
+.rwrap{display:flex;gap:18px;flex-wrap:wrap}.wheelbox{width:230px;max-width:70vw}.wheel{width:100%;height:auto}#wrot{transform-origin:0 0;transform-box:view-box}
+.rres{font-size:15px;margin-top:6px}.rhist{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin-top:6px}
+.rn{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:50%;color:#fff;font-size:12px;font-weight:700}.rn.big{min-width:40px;height:40px;font-size:18px}.rn.red{background:#c0262d}.rn.black{background:#1b1b1f}.rn.green{background:#138a3e}
+.rtable{display:grid;grid-template-columns:38px repeat(12,minmax(30px,1fr)) 44px;grid-auto-rows:38px;gap:2px;min-width:520px}
+.bt{position:relative;border:1px solid rgba(255,255,255,.25);color:#fff;font-weight:700;font-size:13px;cursor:pointer;border-radius:4px;background:#0f5132}
+.bt.red{background:#b3262c}.bt.black{background:#1b1b1f}.bt.green{background:#138a3e}.bt.zero{grid-column:1;grid-row:1/span 3}.bt.out{background:#0f5132}.bt.redo{background:#b3262c}.bt.blacko{background:#1b1b1f}
+.bt .stack{position:absolute;right:2px;bottom:2px;font-style:normal;font-size:10px;background:#facc15;color:#111;border-radius:99px;padding:0 4px}.bt .stack:empty{display:none}.bt.has{outline:2px solid #facc15}
+.chipb{border:2px dashed #b45309;background:#fde68a;color:#422006;border-radius:50%;width:44px;height:44px;font-weight:800;font-size:12px;cursor:pointer}.chipb.on{background:#f59e0b;border-style:solid;transform:scale(1.08)}
+.die{width:96px;height:96px;border-radius:18px;background:var(--code);border:2px solid var(--line);display:grid;place-items:center;font-size:26px;font-weight:900}.die.up{color:var(--ok);border-color:var(--ok)}.die.down{color:var(--bad)}.die.jack{background:#fde68a;color:#92400e;border-color:#f59e0b;box-shadow:0 0 20px #f59e0b}.die.rolling{animation:shake .3s infinite}
+.stock{display:flex;flex-wrap:wrap;gap:14px;align-items:center;border-top:1px solid var(--line);padding:12px 0}
+.shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}.shopit{display:flex;flex-direction:column;gap:6px;margin:0}.shopit.owned{border-color:var(--ok)}.shopit .pv{min-height:52px;display:flex;align-items:center}
+.dotc{display:inline-block;width:30px;height:30px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line)}
+@media (max-width:860px){.meter{left:8px;bottom:70px;min-width:0;padding:4px 10px;font-size:12px;display:flex;align-items:center;gap:8px;border-radius:99px}.meter.hidden{display:none}.meter .m-num{font-size:22px}.m-flame{font-size:18px}.meter .m-lbl,.meter .m-bar,.meter .m-sub{display:none}.meter .m-sub.m-s2{display:block}.calcbtn{bottom:74px;right:10px;width:46px;height:46px}.toasts{bottom:auto;top:12px}.main{padding-bottom:150px}}
+.meter{pointer-events:none}.meter .m-snd{pointer-events:auto}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 </style></head><body>
 <noscript>This portal needs JavaScript.</noscript>
 <script>
@@ -329,6 +419,7 @@ const LESSONS = {
 };
 
 const CHANGELOG = [
+  ['12 Dec 2026', 'Game layer: earn XP for every answer, climb 8 ranks (Plastic → Enlightened), build combos with multipliers, unlock 25 achievements, and check your new Profile tab. Also new: a scientific calculator (🧮 button or Alt+C). Rumour has it there is a hidden surprise on your Profile…'],
   ['10 Dec 2026 (update)', 'Added: all 50 Canvas e-learning quizzes (213 questions, official answers) as interactive practice in Course quizzes; real SPSS output images in the practice midterm, practice final and part II exams; a Library tab with every readable Canvas file and page (lectures, knowledge-clip slides, PC lab answer keys 1-5, lab presentations, exercises + answers, old exams V1-V4 + outputs, practice exams part I/PCA, midterm prep session, course manual) and all StudentWiki documents (summaries, lectures, clips, labs, open questions, 6 mock exams, 4 practice-question sets). Search now covers the Library and quizzes.'],
   ['10 Dec 2026', 'Portal built from Canvas (all topics 1-6, lecture slides A/B, open-book keys, practice exams, old exam V1). New: Teach me mode on every question (button, T key, after a wrong answer), tracked in Progress as "learned via Teach me".']
 ];
@@ -373,7 +464,7 @@ const blank = () => ({ v: 1, q: {}, mist: {}, cards: {}, plan: {}, ex: {}, run: 
 let S;
 try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = blank(); }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage full or blocked */ } };
-const toast = (msg) => { const t = h('div', { cls: 'toast' }, msg); document.body.append(t); setTimeout(() => t.remove(), 2200); };
+const toast = (msg) => toastQ(msg);
 
 // ---------------- data index ----------------
 const ALLQ = {};
@@ -510,13 +601,14 @@ function qView(q, opt = {}) {
       if (q.rub) box.append(h('div', { cls: 'small' }, h('b', {}, 'Scoring: '), h('ul', { style: 'margin:4px 0' }, q.rub.map(r => h('li', {}, r)))));
       fb.append(box);
       if (!q.nokey) {
-        const marks = h('div', { cls: 'row' }, h('span', { cls: 'small muted' }, 'Mark yourself:'), [['Correct', 1], ['Partly', 0.5], ['Wrong', 0]].map(([l, v]) => h('button', { cls: 'btn sm', type: 'button', onclick: () => { st.self = v; record(q, v, null); marks.replaceWith(h('div', { cls: 'small muted' }, 'Saved as ' + l + '.')); if (v < 1 && L) fb.append(h('button', { cls: 'btn sm', onclick: () => openTeach(q, true) }, '🎓 Teach me this')); if (opt.onAnswered) opt.onAnswered(v); } }, l)));
+        const marks = h('div', { cls: 'row' }, h('span', { cls: 'small muted' }, 'Mark yourself:'), [['Correct', 1], ['Partly', 0.5], ['Wrong', 0]].map(([l, v]) => h('button', { cls: 'btn sm', type: 'button', onclick: () => { st.self = v; record(q, v, null); if (mode === 'practice') gameAnswer(q, v); marks.replaceWith(h('div', { cls: 'small muted' }, 'Saved as ' + l + '.')); if (v < 1 && L) fb.append(h('button', { cls: 'btn sm', onclick: () => openTeach(q, true) }, '🎓 Teach me this')); if (opt.onAnswered) opt.onAnswered(v); } }, l)));
         fb.append(marks);
       }
     } else {
       const sc = grade(q, answerObj());
       const ok = sc === 1;
       record(q, sc, st.conf);
+      if (mode === 'practice') gameAnswer(q, sc);
       if (q.type === 'mc' || q.type === 'multi') {
         optBtns.forEach((b, i) => { const right = q.type === 'mc' ? i === q.a : !!q.o[i][2]; b.classList.add(right ? 'good' : (q.type === 'mc' ? (st.sel === i ? 'badc' : '') : (st.multi[i] ? 'badc' : '')) || 'x'); const tx = b.querySelector('.tx'); if (q.o[i][1]) tx.append(h('span', { cls: 'why' }, (right ? '✓ ' : '✗ ') + q.o[i][1])); });
       }
@@ -573,6 +665,7 @@ function route() {
   (ROUTES[name] || ROUTES.hub)(main, parts.slice(1));
   if (!['search', 'settings'].includes(name)) { S.last = raw; save(); }
   if (!parts[2] || name !== 'summary') window.scrollTo(0, 0);
+  gameAfterRoute();
 }
 
 // ---------------- pages ----------------
@@ -582,7 +675,7 @@ function countdown() { const ms = new Date(COURSE.exam.date) - Date.now(); if (m
 
 ROUTES.hub = (m) => {
   const due = dueMistakes().length;
-  m.append(h('h1', {}, COURSE.name), h('p', { cls: 'sub' }, `UvA ${COURSE.year} · course ${COURSE.code} · topics 1-6`));
+  m.append(h('h1', {}, COURSE.name), h('p', { cls: 'sub' }, `UvA ${COURSE.year} · course ${COURSE.code} · topics 1-6`), hubRankCard());
   m.append(h('div', { cls: 'grid g2' },
     h('div', { cls: 'card' }, h('div', { cls: 'small muted' }, 'Final exam'), h('div', { style: 'font-size:22px;font-weight:700' }, new Date(COURSE.exam.date).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), ', 12:00-14:00'), h('div', {}, COURSE.exam.where), h('div', { cls: 'timer', id: 'cd', style: 'margin-top:8px;color:var(--accent)' }, countdown()), h('p', { cls: 'small', style: 'margin:8px 0 0' }, COURSE.exam.format), h('p', { cls: 'small muted', style: 'margin:6px 0 0' }, 'Aids: ' + COURSE.exam.aids), h('p', { cls: 'small muted', style: 'margin:6px 0 0' }, COURSE.qa)),
     h('div', { cls: 'card' }, h('div', { cls: 'small muted' }, 'Quick start'), h('div', { cls: 'row', style: 'margin:8px 0' },
@@ -760,6 +853,7 @@ function examResults(m, ex) {
     m.innerHTML = '';
     const sc = examScore(ex, R.answers);
     const b = S.ex[ex.id] || (S.ex[ex.id] = {}); b.last = sc.grade; if (!sc.pending && (b.best == null || sc.grade > b.best)) b.best = sc.grade; save();
+    gameExam(ex, sc, R);
     m.append(h('h1', {}, 'Results: ' + ex.title), h('div', { cls: 'card' }, h('div', { style: 'font-size:28px;font-weight:800' }, 'Grade ' + sc.grade.toFixed(1)), h('div', {}, `${sc.pts} / ${sc.max} points`), sc.pending ? h('div', { cls: 'trap small' }, `${sc.pending} open question(s) still need self-marking below: the grade updates when you mark them.`) : null, h('p', { cls: 'small muted' }, 'Grading: points/max × 10. Guessing correction on single-answer MC: a wrong answer costs pts/(options − 1); blank = 0; total never below 0. Items without an official key are excluded.' + (ex.items.some(x => !x.pts) ? ' Items without points in the source count 1 point each.' : '')), h('div', { cls: 'row' }, h('a', { cls: 'btn pri', href: `#exams/${ex.id}/exam`, onclick: () => { S.run = null; save(); } }, 'Retake'), h('a', { cls: 'btn', href: '#exams' }, 'All exams'))));
     ex.items.forEach(it => {
       const a = R.answers[it.id] || {};
@@ -850,14 +944,14 @@ ROUTES.search = (m, p) => {
   LIB.forEach(d => { const t = d.html.replace(/<[^>]+>/g, ' '); const i = t.search(re); if (i >= 0 || re.test(d.title)) res.push(['Library', d.title + (i >= 0 ? ' — …' + t.slice(Math.max(0, i - 40), i + 60).replace(/\s+/g, ' ') + '…' : ''), '#library/' + encodeURIComponent(d.id)]); });
   m.append(h('p', { cls: 'muted' }, res.length + ' result(s)'), h('div', { cls: 'card list' }, res.slice(0, 80).map(([k, t, href]) => h('div', { cls: 'it' }, h('span', { cls: 'chip' }, k), href.startsWith('q:') ? h('a', { href: 'javascript:void 0', onclick: () => startSession([href.slice(2)], 'Search result') }, t) : h('a', { href }, t)))));
 };
-ROUTES.more = (m) => { m.append(h('h1', {}, 'More'), h('div', { cls: 'card list' }, NAV.flatMap(g => g[1]).concat([['search', '🔍', 'Search'], ['settings', '⚙️', 'Settings']]).map(([id, ico, l]) => h('a', { cls: 'it', href: '#' + id, style: 'color:inherit' }, h('span', {}, ico), l)))); };
+ROUTES.more = (m) => { m.append(h('h1', {}, 'More'), hubRankCard(), h('div', { cls: 'card list' }, NAV.flatMap(g => g[1]).concat([['profile', '🏅', 'Profile'], ['search', '🔍', 'Search'], ['settings', '⚙️', 'Settings']]).concat(G().found ? [['casino', '🎰', 'Casino'], ['market', '📈', 'Market'], ['shop', '🛍️', 'Shop']] : []).map(([id, ico, l]) => h('a', { cls: 'it', href: '#' + id, style: 'color:inherit' }, h('span', {}, ico), l)))); };
 ROUTES.settings = (m) => {
   m.append(h('h1', {}, 'Settings'));
   m.append(h('div', { cls: 'card' }, h('h3', { style: 'margin-top:0' }, 'Appearance'), h('div', { cls: 'seg' }, [['light', 'Light'], ['dark', 'Dark'], [null, 'System']].map(([v, l]) => h('button', { cls: S.theme === v ? 'on' : '', onclick: () => { S.theme = v; save(); setTheme(); route(); } }, l)))));
   m.append(h('div', { cls: 'card' }, h('h3', { style: 'margin-top:0' }, 'Your progress (stored only in this browser, key "qda2_state")'), h('div', { cls: 'row' },
     h('button', { cls: 'btn', onclick: () => { const blob = new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' }); const a = h('a', { href: URL.createObjectURL(blob), download: 'qda2-progress.json' }); document.body.append(a); a.click(); a.remove(); } }, '⬇ Export'),
-    h('label', { cls: 'btn' }, '⬆ Import', h('input', { type: 'file', accept: '.json,application/json', style: 'display:none', onchange: e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { try { const d = JSON.parse(t); if (!d || typeof d !== 'object' || !d.q) throw 0; S = Object.assign(blank(), d); save(); toast('Imported'); route(); } catch (err) { toast('Not a valid progress file'); } }); } })),
-    h('button', { cls: 'btn', onclick: () => { if (window.__noConfirm || confirm('Reset ALL progress? This cannot be undone.')) { S = blank(); save(); toast('Progress reset'); route(); } } }, '🗑 Reset progress'))));
+    h('label', { cls: 'btn' }, '⬆ Import', h('input', { type: 'file', accept: '.json,application/json', style: 'display:none', onchange: e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { try { const d = JSON.parse(t); if (!d || typeof d !== 'object' || !d.q) throw 0; S = Object.assign(blank(), d); save(); toast('Imported'); shell2(); applyCosmetics(); route(); } catch (err) { toast('Not a valid progress file'); } }); } })),
+    h('button', { cls: 'btn', onclick: () => { if (window.__noConfirm || confirm('Reset ALL progress? This cannot be undone.')) { S = blank(); save(); sessXP = 0; sessBest = 0; toast('Progress reset'); shell2(); applyCosmetics(); route(); } } }, '🗑 Reset progress'))));
   m.append(h('div', { cls: 'card' }, h('h3', { style: 'margin-top:0' }, 'Keyboard shortcuts'), h('table', { cls: 't' }, [['A-D', 'Pick option'], ['Enter', 'Check answer / next'], ['N', 'Next question'], ['F', 'Flag (exam mode)'], ['H', 'Hint'], ['T', 'Teach me'], ['Esc', 'Close lesson'], ['/', 'Search']].map(([k, v]) => h('tr', {}, h('td', {}, h('kbd', {}, k)), h('td', {}, v))))));
   m.append(h('div', { cls: 'card' }, h('h3', { style: 'margin-top:0' }, 'About grading in exam mode'), h('p', { cls: 'small' }, COURSE.exam.grading + ' The course does not publish the exact guessing-correction formula; this portal uses: wrong single-answer MC = −points/(options − 1), blank = 0, total ≥ 0. Open questions are self-marked (Correct = full, Partly = half, Wrong = 0). Items without an official key are not scored. For the old paper exam without points, each item counts 1 point.')));
   m.append(h('div', { cls: 'card' }, h('h3', { style: 'margin-top:0' }, 'Sources and honesty notes'), h('ul', { cls: 'small' }, SOURCES.map(s => h('li', { html: s })))));
@@ -865,6 +959,8 @@ ROUTES.settings = (m) => {
 
 // ---------------- keyboard ----------------
 document.addEventListener('keydown', e => {
+  if (e.altKey && !e.ctrlKey && !e.metaKey && (e.code === 'KeyC' || e.key.toLowerCase() === 'c')) { e.preventDefault(); toggleCalc(); return; }
+  if (e.target.closest && e.target.closest('.calc')) return;
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   const tag = (e.target.tagName || '').toLowerCase();
   const typing = tag === 'input' || tag === 'textarea' || tag === 'select';
@@ -881,12 +977,627 @@ document.addEventListener('keydown', e => {
   else if (k === 'f') CUR.flag();
 });
 
+// =====================================================================
+// GAME LAYER: XP, ranks, combos, achievements, profile, calculator,
+// and the hidden casino / market / shop (play money only).
+// Everything lives in S.g inside the existing "qda2_state" key.
+// =====================================================================
+const PORTAL_URL = 'https://teejayye.github.io/Quantitative-Data-Analysis-2/';
+const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const dayOf = t => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const money = v => (v < 0 ? '−$' : '$') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const money0 = v => (v < 0 ? '−$' : '$') + Math.abs(Math.round(v)).toLocaleString('en-US');
+
+// ---------- config: ranks (edit here) ----------
+const TIERS = [
+  { name: 'Plastic', a: '#c4c8ce', b: '#7b8089', glow: false },
+  { name: 'Iron', a: '#6b7a8f', b: '#2b3442', glow: false },
+  { name: 'Bronze', a: '#e0a070', b: '#8a4a22', glow: false },
+  { name: 'Quartz', a: '#fff1f6', b: '#f29cc3', glow: true },
+  { name: 'Cobalt', a: '#4f8cff', b: '#14308f', glow: true },
+  { name: 'Obsidian', a: '#8b5cf6', b: '#120a1f', glow: true },
+  { name: 'Lucid', a: '#7df9ff', b: '#0891b2', glow: true },
+  { name: 'Enlightened', a: '#ff4d6d', b: '#c026d3', glow: true }
+];
+// Scaled from the 720-question portal (×0.69) to this portal's 438 questions + 7 exams.
+const THRESH = [70, 140, 210, 310, 420, 550, 690, 860, 1040, 1240, 1490, 1730, 2000, 2320, 2630, 2970, 3390, 3800, 4290, 4840, 5390, 6010, 6780, 7600];
+const COMBO = [[3, 1.2, 'Nice!', '#eab308'], [5, 1.5, 'Great!', '#f97316'], [10, 2, 'On fire!', '#ef4444'], [20, 2.5, 'Unstoppable!', '#d946ef'], [30, 3, 'LEGENDARY', '#8b5cf6']];
+const lvlOf = c => { let L = -1; COMBO.forEach((x, i) => { if (c >= x[0]) L = i; }); return L; };
+const multOf = c => { const L = lvlOf(c); return L < 0 ? 1 : COMBO[L][1]; };
+const rankIdx = xp => { let r = 0; THRESH.forEach((t, i) => { if (xp >= t) r = i + 1; }); return r; };
+const rankName = r => r === 0 ? 'Unranked' : TIERS[Math.floor((r - 1) / 3)].name + ' ' + ((r - 1) % 3 + 1);
+const examXP = (g, n) => g >= 5.5 ? Math.round(4 * g * g * clamp(n / 30, 0.4, 1.2)) : 0;
+const ALLIDS = () => Object.keys(ALLQ);
+const isCalc = q => q.type === 'num' || q.type === 'nums' || /docimg|<table/i.test((q.q || '') + (q.case || ''));
+const everRight = id => !!(S.q[id] && (S.q[id].hist || []).some(x => x.s === 1));
+
+// ---------- state ----------
+function G() {
+  if (!S.g) initGame();
+  return S.g;
+}
+function freshG() {
+  return { v: 1, xp: 0, xpQ: 0, xpE: 0, combo: 0, best: 0, qc: {}, wrongEver: {}, comeback: {}, answers: 0, days: {}, bestSim: {}, simTime: {}, speed: false, ach: {}, rank: 0, name: '', found: false, sound: false, shieldsUsed: 0,
+    w: { cash: 100, hist: [], sav: { bal: 0, t: Date.now() }, bonds: [], pos: {}, shields: 0, own: {}, eq: {}, loanDay: '', payday: '', stats: { spins: 0, wag: 0, won: 0 }, roul: { last: [], bets: {}, prev: {} } } };
+}
+function initGame() {
+  const g = freshG(); S.g = g;
+  // ---- retro conversion of earlier progress ----
+  let xp = 0, back = 0, n = 0;
+  Object.entries(S.q).forEach(([id, r]) => {
+    let c = 0, wrong = false;
+    (r.hist || []).forEach(x => { n++; g.days[dayOf(x.t)] = 1; if (x.s === 1) { xp += c < 2 ? 10 : 5; c++; back++; if (wrong) g.comeback[id] = 1; } else { xp += 2; wrong = true; } });
+    if (c) g.qc[id] = c; if (wrong) g.wrongEver[id] = 1;
+  });
+  g.answers = n; g.xpQ = xp;
+  let xe = 0;
+  EXAMS.forEach(ex => { const b = S.ex[ex.id]; if (b && b.best != null) { g.bestSim[ex.id] = b.best; xe += examXP(b.best, ex.items.length); } });
+  g.xpE = xe; g.xp = xp + xe; g.rank = rankIdx(g.xp);
+  g.w.cash = 100 + back;
+  if (back) whist(g, back, 'Back pay: $1 per earlier correct answer');
+  if (n || xe) g.converted = { xp: g.xp, answers: n, at: Date.now() };
+  save();
+  checkAch(true);
+}
+function whist(g, d, why) { g.w.hist.unshift({ t: Date.now(), d: Math.round(d * 100) / 100, why }); g.w.hist.length = Math.min(g.w.hist.length, 40); }
+function pay(d, why) { const g = G(); g.w.cash = Math.round((g.w.cash + d) * 100) / 100; whist(g, d, why); }
+const own = k => !!G().w.own[k];
+
+// ---------- toast + pop-up queue ----------
+let toastBox = null;
+function toastQ(msg) {
+  if (!toastBox || !document.body.contains(toastBox)) { toastBox = h('div', { cls: 'toasts', role: 'status', 'aria-live': 'polite' }); document.body.append(toastBox); }
+  const t = h('div', { cls: 'toast2' }, msg); toastBox.append(t);
+  setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 300); }, 2400);
+}
+const popQ = []; let popOn = false;
+function popup(node, kind) { if (window.__noPop) return; popQ.push([node, kind]); if (!popOn) nextPop(); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { const p = $('.gpop:not(.out) .gpop-card button'); if (p) p.click(); } });
+function nextPop() {
+  const it = popQ.shift(); if (!it) { popOn = false; return; } popOn = true;
+  const wrap = h('div', { cls: 'gpop ' + (it[1] || ''), role: 'dialog', 'aria-live': 'assertive' });
+  const close = () => { if (!wrap.isConnected) return; wrap.classList.add('out'); setTimeout(() => { wrap.remove(); nextPop(); }, RM() ? 0 : 250); };
+  wrap.append(h('div', { cls: 'gpop-card' }, it[0], h('button', { cls: 'btn pri sm', style: 'margin-top:12px', onclick: close }, 'Nice!')));
+  document.body.append(wrap); wrap.querySelector('button').focus({ preventScroll: true });
+  setTimeout(close, it[1] === 'big' ? 6500 : 4500);
+}
+function banner(text, color) {
+  if (!document.body) return;
+  const b = h('div', { cls: 'cbanner', style: `--c:${color || 'var(--accent)'}` }, text); document.body.append(b);
+  setTimeout(() => b.remove(), RM() ? 1400 : 1700);
+}
+
+// ---------- rank badge ----------
+function badge(r, size = 56, frame) {
+  const fr = frame === undefined ? G().w.eq.frame : frame;
+  if (r === 0) return h('div', { cls: 'rk unr', style: `--s:${size}px`, title: 'Unranked (placement)', html: `<svg viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true"><polygon points="50,4 93,27 93,73 50,96 7,73 7,27" fill="none" stroke="#9ca3af" stroke-width="5" stroke-dasharray="9 7"/><text x="50" y="63" text-anchor="middle" font-size="40" font-weight="800" fill="#9ca3af">?</text></svg>` });
+  const T = TIERS[Math.floor((r - 1) / 3)];
+  return h('div', { cls: 'rk' + (T.glow ? ' glow' : '') + (fr ? ' fr-' + fr : ''), style: `--s:${size}px;--a:${T.a};--b:${T.b}`, title: rankName(r) },
+    fr ? h('div', { cls: 'rk-frame' }) : null, h('div', { cls: 'rk-hex' }, h('div', { cls: 'rk-in' }, h('span', {}, String((r - 1) % 3 + 1)))));
+}
+function rankInfo() {
+  const g = G(); const r = rankIdx(g.xp); const lo = r ? THRESH[r - 1] : 0; const hi = THRESH[r];
+  return { r, name: rankName(r), xp: g.xp, next: hi, toNext: hi ? hi - g.xp : 0, pct: hi ? (g.xp - lo) / (hi - lo) : 1 };
+}
+
+// ---------- answering questions ----------
+let sessXP = 0, sessBest = 0;
+function gameAnswer(q, sc) {
+  if (sc == null) return;
+  const g = G(); const id = q.id; const t0 = today(); g.days[t0] = 1; g.answers++;
+  const before = g.combo; let xp = 0, cash = 0; const out = { sc };
+  const prevC = g.qc[id] || 0;
+  const payBoost = own('professor') ? 2 : own('tutor') ? 1.5 : 1;
+  if (sc === 1) {
+    g.combo++; if (g.combo > g.best) { out.newBest = g.best > 0 && g.combo === g.best + 1 && g.best >= 5; g.best = g.combo; }
+    const m = multOf(g.combo); xp = Math.round((prevC >= 2 ? 5 : 10) * m); g.qc[id] = prevC + 1;
+    if (g.wrongEver[id]) g.comeback[id] = 1;
+    cash = Math.round(2 * m * payBoost * 100) / 100;
+    if (g.w.payday !== t0) { g.w.payday = t0; const p = 25 + (own('dividend') ? 40 : 0); pay(p, 'Daily paycheck (first correct answer today)'); out.payday = p; }
+    pay(cash, 'Correct answer' + (m > 1 ? ` (×${m} combo)` : ''));
+  } else if (sc > 0) {
+    xp = prevC >= 2 ? 3 : 5; cash = payBoost; pay(cash, 'Partly correct answer');
+  } else {
+    xp = prevC >= 2 ? 1 : 2; g.wrongEver[id] = 1;
+    if (before >= 3 && g.w.shields > 0) { g.w.shields--; g.shieldsUsed++; out.shield = before; }
+    else { out.ended = before; g.combo = 0; }
+  }
+  g.xp += xp; g.xpQ += xp; sessXP += xp; sessBest = Math.max(sessBest, g.combo); out.xp = xp; out.cash = cash;
+  save();
+  meterFx(out, before);
+  afterGain();
+}
+function afterGain() {
+  const g = G(); const r = rankIdx(g.xp);
+  if (r > g.rank) {
+    for (let k = g.rank + 1; k <= r; k++) pay(10 * k, 'Rank-up bonus: ' + rankName(k));
+    const from = g.rank; g.rank = r; save();
+    popup(h('div', { cls: 'center' }, h('div', { cls: 'small muted' }, 'RANK UP'), h('div', { cls: 'popbadge' }, badge(r, 120)), h('div', { style: 'font-size:26px;font-weight:800' }, rankName(r)), h('div', { cls: 'muted' }, from === 0 ? 'You left placement. Welcome to the ladder!' : 'Up from ' + rankName(from) + ` · +${money0(sumRankBonus(from, r))} bonus`)), 'big');
+  }
+  checkAch(false);
+  sideChip();
+}
+const sumRankBonus = (a, b) => { let s = 0; for (let k = a + 1; k <= b; k++) s += 10 * k; return s; };
+
+// ---------- exams in Simulation (exam mode) ----------
+function gameExam(ex, sc, R) {
+  if (sc.pending) return;
+  const g = G(); const prev = g.bestSim[ex.id]; let gain = 0;
+  if (prev == null || sc.grade > prev) {
+    gain = examXP(sc.grade, ex.items.length) - (prev != null ? examXP(prev, ex.items.length) : 0);
+    g.bestSim[ex.id] = sc.grade;
+    if (gain > 0) { g.xp += gain; g.xpE += gain; pay(gain / 4, 'Passed ' + ex.title + ' (Simulation)'); }
+  }
+  if (sc.grade >= 5.5 && ex.kind === 'past' && R.endAt && R.endAt - R.start < ex.minutes * 30e3) g.speed = true;
+  g.days[today()] = 1; save();
+  if (!R.gpop) {
+    R.gpop = true; save();
+    popup(h('div', { cls: 'center' }, h('div', { cls: 'small muted' }, 'EXAM HANDED IN'), h('div', { style: 'font-size:32px;font-weight:800' }, 'Grade ' + sc.grade.toFixed(1)),
+      h('div', {}, sc.grade >= 5.5 ? (gain > 0 ? `+${gain} XP (new best for this exam) · +${money(gain / 4)}` : 'Passed · no extra XP (only your best grade counts)') : 'Not passed yet (5.5 needed for XP)'),
+      h('div', { cls: 'muted small', style: 'margin-top:6px' }, `Total XP ${g.xp.toLocaleString()} · current combo ${g.combo} · best combo ${g.best}`)), 'big');
+  }
+  afterGain();
+}
+
+// ---------- achievements ----------
+function topicPct(t) { const ids = ALLIDS().filter(id => ALLQ[id].t === t && S.q[id] && S.q[id].last != null); if (!ids.length) return [0, 0]; return [ids.reduce((a, id) => a + S.q[id].last, 0) / ids.length, ids.length]; }
+function calStats() { let n = 0, s = 0; Object.values(S.q).forEach(r => (r.hist || []).forEach(x => { if (x.c === 'Sure') { n++; s += x.s; } })); return [n, n ? s / n : 0]; }
+let CALC_N = null;
+const ACH = [
+  // normal
+  ['first', '👣', 'First steps', 'Answer your first question', () => [G().answers, 1]],
+  ['warm', '🔥', 'Warming up', 'Answer 50 questions', () => [G().answers, 50]],
+  ['book', '📚', 'Bookworm', 'Answer 200 questions', () => [G().answers, 200]],
+  ['summit', '⛰️', 'Summit', 'Answer 300 questions', () => [G().answers, 300]],
+  ['hot', '♨️', 'Hot streak', '10 correct in a row', () => [G().best, 10]],
+  ['onfire', '🚒', 'On fire', '20 correct in a row', () => [G().best, 20]],
+  ['passed', '✅', 'Passed', 'Pass any exam (5.5+) in exam mode', () => [Object.values(G().bestSim).some(x => x >= 5.5) ? 1 : 0, 1]],
+  ['real', '📜', 'The real deal', 'Pass a real past/practice exam from Canvas', () => [EXAMS.some(e => e.kind === 'past' && G().bestSim[e.id] >= 5.5) ? 1 : 0, 1]],
+  ['ace', '🅰️', 'Ace', 'Score 9.5+ on an exam', () => [Object.values(G().bestSim).some(x => x >= 9.5) ? 1 : 0, 1]],
+  ['explorer', '🧭', 'Explorer', 'Answer a question in every topic', () => [TOPICS.filter(t => ALLIDS().some(id => ALLQ[id].t === t.id && S.q[id])).length, TOPICS.length]],
+  ['regular', '📅', 'Regular', 'Study on 5 different days', () => [Object.keys(G().days).length, 5]],
+  ['ranked', '🎖️', 'Ranked', 'Leave Unranked', () => [rankIdx(G().xp) > 0 ? 1 : 0, 1]],
+  // hard
+  ['perfect', '💯', 'Perfect ten', 'Score 10.0 in exam mode', () => [Object.values(G().bestSim).some(x => x >= 10) ? 1 : 0, 1], 1],
+  ['oldschool', '🏛️', 'Old school', 'Pass ALL real past/practice exams in exam mode', () => { const p = EXAMS.filter(e => e.kind === 'past'); return [p.filter(e => G().bestSim[e.id] >= 5.5).length, p.length]; }, 1],
+  ['sharp', '🎯', 'Sharpshooter', '50 correct in a row', () => [G().best, 50], 1],
+  ['unstop', '🌪️', 'Unstoppable', '100 correct in a row', () => [G().best, 100], 1],
+  ['complete', '🗺️', 'Completionist', 'Try every question in the portal', () => [ALLIDS().filter(id => S.q[id] && S.q[id].n).length, ALLIDS().length], 1],
+  ['flawless', '💎', 'Flawless', 'Get every question right at least once', () => [ALLIDS().filter(everRight).length, ALLIDS().length], 1],
+  ['cruncher', '🧮', 'Number cruncher', 'Get calculation / SPSS-output questions right', () => { const ids = ALLIDS().filter(id => isCalc(ALLQ[id])); if (CALC_N == null) CALC_N = Math.min(100, Math.floor(ids.length * 0.8 / 5) * 5); return [ids.filter(everRight).length, CALC_N]; }, 1],
+  ['grad', '🎓', 'Graduate', 'Pass every exam in the Exams tab', () => [EXAMS.filter(e => G().bestSim[e.id] >= 5.5).length, EXAMS.length], 1],
+  ['poly', '🦉', 'Polymath', '85%+ in every topic (at least 10 answers each)', () => [TOPICS.filter(t => { const [p, n] = topicPct(t.id); return n >= 10 && p >= 0.85; }).length, TOPICS.length], 1],
+  ['calib', '⚖️', 'Calibrated', '"Sure" answers 95%+ right (over 50+ Sure answers)', () => { const [n, p] = calStats(); return [n >= 50 && p >= 0.95 ? 1 : 0, 1, `${n} Sure · ${Math.round(p * 100)}%`]; }, 1],
+  ['comeback', '🔄', 'Comeback', 'Get 50 questions right that you got wrong before', () => [Object.keys(G().comeback).length, 50], 1],
+  ['speed', '⚡', 'Speedrunner', 'Pass a real past exam in exam mode in under half the time', () => [G().speed ? 1 : 0, 1], 1],
+  ['enl', '🌌', 'Enlightened', 'Reach Enlightened 3', () => [rankIdx(G().xp), 24], 1]
+];
+function checkAch(silent) {
+  const g = G();
+  ACH.forEach(([id, ico, name, desc, fn, hard]) => {
+    if (g.ach[id]) return; const [c, t] = fn();
+    if (c >= t) {
+      g.ach[id] = Date.now(); const bonus = hard ? 250 : 50; pay(bonus, 'Achievement: ' + name);
+      if (!silent) popup(h('div', { cls: 'center' }, h('div', { cls: 'small muted' }, hard ? 'HARD ACHIEVEMENT UNLOCKED' : 'ACHIEVEMENT UNLOCKED'), h('div', { cls: 'achbig' + (hard ? ' hard' : '') }, ico), h('div', { style: 'font-size:22px;font-weight:800' }, name), h('div', { cls: 'muted' }, desc), g.found ? h('div', { cls: 'small', style: 'margin-top:6px' }, '+' + money0(bonus)) : null));
+    }
+  });
+  save();
+}
+
+// ---------- combo meter ----------
+let meterEl = null;
+function meterVisible() {
+  const hsh = location.hash;
+  const simOpen = /^#exams\/[^/]+\/exam/.test(hsh) && S.run && !S.run.done;
+  return !!CUR && !simOpen && !/^#exams\/[^/]+\/exam/.test(hsh);
+}
+function buildMeter() {
+  meterEl = h('div', { cls: 'meter', 'aria-live': 'polite' });
+  document.body.append(meterEl);
+}
+function drawMeter() {
+  if (!meterEl || !document.body.contains(meterEl)) buildMeter();
+  const g = G(); const c = g.combo; const L = lvlOf(c); const col = L < 0 ? 'var(--muted)' : COMBO[L][3]; const nxt = COMBO.find(x => x[0] > c);
+  const prevAt = L < 0 ? 0 : COMBO[L][0];
+  const skin = g.w.eq.skin; const ico = g.w.eq.icon || '🔥';
+  meterEl.className = 'meter' + (skin ? ' sk-' + skin : '') + (L >= 2 ? ' lv-fire' : '') + (L >= 4 ? ' lv-leg' : '') + (meterVisible() ? '' : ' hidden');
+  meterEl.style.setProperty('--mc', col);
+  meterEl.innerHTML = '';
+  meterEl.append(
+    h('div', { cls: 'm-top' }, h('span', { cls: 'm-flame' + (L >= 2 ? ' flick' : '') }, ico), h('span', { cls: 'm-num' }, String(c)), h('span', { cls: 'm-mult' }, '×' + multOf(c)),
+      h('button', { cls: 'm-snd', type: 'button', title: 'Sound on/off', 'aria-label': 'Toggle combo sound', onclick: () => { g.sound = !g.sound; save(); drawMeter(); } }, g.sound ? '🔊' : '🔇')),
+    h('div', { cls: 'm-lbl' }, L >= 0 ? COMBO[L][2] : 'Combo'),
+    h('div', { cls: 'bar m-bar' }, h('i', { style: `width:${nxt ? (c - prevAt) / (nxt[0] - prevAt) * 100 : 100}%;background:${col}` })),
+    h('div', { cls: 'm-sub' }, nxt ? `${nxt[0] - c} more for ×${nxt[1]}` : 'Max multiplier ×3'),
+    h('div', { cls: 'm-sub m-s2' }, h('b', { cls: 'm-sess' }, `+${sessXP} XP`), ' this session'),
+    h('div', { cls: 'm-sub muted m-x' }, `best ever ${g.best} · best now ${sessBest}`));
+}
+function meterFx(out, before) {
+  drawMeter(); const g = G(); if (!meterVisible()) return;
+  const L = lvlOf(g.combo), Lb = lvlOf(before);
+  if (out.sc === 1) {
+    const num = meterEl.querySelector('.m-num'); if (!RM()) { num.classList.remove('pop'); void num.offsetWidth; num.classList.add('pop'); }
+    floatUp('+' + out.xp, 'var(--mc)');
+    if (g.found && out.cash) setTimeout(() => floatUp('+$' + (Math.round(out.cash * 100) / 100), '#16a34a'), 140);
+    sparks(4 + Math.max(0, L + 1) * 4);
+    if (g.sound) blip(g.combo);
+    if (L > Lb && L >= 0) { const x = COMBO[L]; banner(`×${x[1]} · ${x[2]} ${x[0]} in a row`, x[3]); }
+    else if (g.combo > 30 && g.combo % 10 === 0) banner(`${g.combo} combo!`, COMBO[4][3]);
+    if (out.newBest) setTimeout(() => banner('New best! ' + g.combo + ' in a row', '#16a34a'), L > Lb ? 900 : 0);
+    if (out.payday) toastQ(`💵 Daily paycheck +$${out.payday}`);
+  } else if (out.sc === 0 || out.ended != null || out.shield) {
+    if (out.shield) { toastQ(`🛡️ Saved! Your ${out.shield} combo survives`); }
+    else if (out.ended > 0) {
+      if (!RM()) { meterEl.classList.remove('shake'); void meterEl.offsetWidth; meterEl.classList.add('shake'); }
+      toastQ(`Combo of ${out.ended} ended · best ${g.best}`);
+      if (out.ended >= 10) toastQ('Shake it off, the next one starts now 💪');
+    }
+  }
+}
+function floatUp(txt, col) {
+  if (RM() || !meterEl) return; const r = meterEl.getBoundingClientRect();
+  const f = h('div', { cls: 'floatup', style: `left:${r.left + r.width / 2}px;top:${r.top}px;color:${col}` }, txt); document.body.append(f); setTimeout(() => f.remove(), 1000);
+}
+function sparks(n) {
+  if (RM() || !meterEl) return; const r = meterEl.querySelector('.m-num').getBoundingClientRect();
+  for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, d = 30 + Math.random() * 50; const s = h('i', { cls: 'spark', style: `left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px;--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d}px;background:${['#facc15', '#fb923c', '#f43f5e', '#a855f7', '#22d3ee'][i % 5]}` }); document.body.append(s); setTimeout(() => s.remove(), 700); }
+}
+let AC = null;
+function blip(c) {
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), gn = AC.createGain(); o.type = 'sine'; const f = 440 * Math.pow(2, Math.min(c, 24) / 12); o.frequency.setValueAtTime(f, AC.currentTime); o.frequency.exponentialRampToValueAtTime(f * 1.5, AC.currentTime + 0.12); gn.gain.setValueAtTime(0.0001, AC.currentTime); gn.gain.exponentialRampToValueAtTime(0.08, AC.currentTime + 0.02); gn.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + 0.2); o.connect(gn); gn.connect(AC.destination); o.start(); o.stop(AC.currentTime + 0.22); } catch (e) { /* no audio */ }
+}
+
+// ---------- sidebar chip + hub card ----------
+function sideChip() {
+  const box = $('#rankchip'); if (!box) return; const R = rankInfo(); const g = G();
+  box.innerHTML = '';
+  box.append(h('a', { href: '#profile', cls: 'rankchip' }, badge(R.r, 40), h('div', { style: 'flex:1;min-width:0' }, h('div', { cls: 'rc-name' }, R.name), g.w.eq.title ? h('div', { cls: 'rc-title' }, g.w.eq.title) : null, h('div', { cls: 'rc-xp' }, `${R.xp.toLocaleString()} XP` + (R.next ? ` · ${R.toNext.toLocaleString()} to next` : ' · max rank')), h('div', { cls: 'bar', style: 'height:5px;margin-top:4px' }, h('i', { style: `width:${R.pct * 100}%` })))));
+}
+function hubRankCard() {
+  const R = rankInfo(); const g = G();
+  return h('div', { cls: 'card row', style: 'gap:16px;align-items:center' }, h('a', { href: '#profile' }, badge(R.r, 72)), h('div', { style: 'flex:1;min-width:200px' },
+    h('div', { style: 'font-size:20px;font-weight:800' }, R.name), h('div', { cls: 'muted small' }, `${R.xp.toLocaleString()} XP` + (R.next ? ` · ${R.toNext.toLocaleString()} XP to ${rankName(R.r + 1)}` : ' · top rank reached')),
+    h('div', { cls: 'bar', style: 'margin-top:6px' }, h('i', { style: `width:${R.pct * 100}%` })), h('div', { cls: 'small muted', style: 'margin-top:4px' }, `Combo ${g.combo} · best ${g.best} · ${Object.keys(g.ach).length}/${ACH.length} achievements`)),
+    h('div', { cls: 'row' }, h('a', { cls: 'btn pri sm', href: '#practice/drill' }, '⚡ Earn XP'), h('a', { cls: 'btn sm', href: '#profile' }, 'Profile')));
+}
+
+// ---------- Profile ----------
+ROUTES.profile = (m) => {
+  checkAch(false); const g = G(); const R = rankInfo();
+  const big = badge(R.r, 132); big.classList.add('bigbadge'); big.setAttribute('tabindex', '0'); big.setAttribute('role', 'img'); big.setAttribute('aria-label', 'Rank badge: ' + R.name);
+  let clicks = [];
+  big.addEventListener('click', () => { const now = Date.now(); clicks = clicks.filter(t => now - t < 700); clicks.push(now); if (clicks.length >= 3) { clicks = []; findCasino(); } });
+  const nameIn = h('input', { type: 'text', value: g.name || '', placeholder: 'Your name (only stored here)', maxlength: '32', 'aria-label': 'Your name', oninput: e => { g.name = e.target.value; save(); } });
+  m.append(h('h1', {}, 'Profile'));
+  m.append(h('div', { cls: 'card prof' }, h('div', { cls: 'center' }, big), h('div', { style: 'flex:1;min-width:220px' }, nameIn,
+    g.w.eq.title ? h('div', { cls: 'rc-title', style: 'font-size:15px;margin-top:4px' }, g.w.eq.title) : null,
+    h('div', { style: 'font-size:28px;font-weight:800;margin-top:6px' }, R.name), h('div', { cls: 'muted' }, `${R.xp.toLocaleString()} XP` + (R.next ? ` · ${R.toNext.toLocaleString()} XP to ${rankName(R.r + 1)}` : ' · top rank!')),
+    h('div', { cls: 'bar', style: 'margin:8px 0 12px;height:10px' }, h('i', { style: `width:${R.pct * 100}%` })),
+    h('div', { cls: 'row' }, h('button', { cls: 'btn', onclick: () => copyText(`I'm ${R.name} (${R.xp.toLocaleString()} XP)${g.w.eq.title ? ' "' + g.w.eq.title + '"' : ''} in the QDA2 study portal 📊 ${PORTAL_URL}`) }, '📋 Copy my rank to share'), h('button', { cls: 'btn pri', onclick: () => startSession(mixedIds(), 'Earn XP: mixed drill') }, '⚡ Earn XP: mixed drill')))));
+  if (g.converted) m.append(h('div', { cls: 'key small' }, `Your earlier progress was converted: ${g.converted.answers} saved answers and your best exam grades gave ${g.converted.xp.toLocaleString()} XP. Achievements you had already earned unlocked silently. Combo records start from now.`));
+  const [cn, cp] = calStats(); const tried = ALLIDS().filter(id => S.q[id] && S.q[id].n).length;
+  const lastAll = ALLIDS().filter(id => S.q[id] && S.q[id].last != null); const pc = lastAll.length ? lastAll.reduce((a, id) => a + S.q[id].last, 0) / lastAll.length : 0;
+  const passed = Object.values(g.bestSim).filter(x => x >= 5.5).length; const bestG = Math.max(-1, ...Object.values(g.bestSim));
+  const stats = [['Current combo', g.combo], ['Best combo', g.best], ['Questions tried', `${tried} / ${ALLIDS().length}`], ['% correct (last try)', Math.round(pc * 100) + '%'], ['Exams passed', `${passed} / ${EXAMS.length}`], ['Best grade', bestG >= 0 ? bestG.toFixed(1) : '—'], ['Study days', Object.keys(g.days).length]];
+  if (g.found) stats.push(['Net worth', money0(netWorth())]);
+  m.append(h('div', { cls: 'statgrid' }, stats.map(([k, v]) => h('div', { cls: 'card stat' }, h('div', { cls: 'small muted' }, k), h('div', { cls: 'sv' }, String(v))))));
+  // achievements
+  const grid = hard => h('div', { cls: 'achgrid' }, ACH.filter(a => !!a[5] === hard).map(([id, ico, name, desc, fn, hd]) => { const got = g.ach[id]; const [c, t, extra] = fn(); return h('div', { cls: 'ach' + (got ? ' got' : '') + (hd ? ' hard' : ''), title: desc }, h('div', { cls: 'ai' }, ico), h('div', { style: 'flex:1;min-width:0' }, h('b', {}, name), h('div', { cls: 'small muted' }, desc), got ? h('div', { cls: 'small', style: 'color:var(--ok)' }, 'Unlocked ' + new Date(got).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })) : h('div', {}, h('div', { cls: 'bar', style: 'height:5px;margin-top:4px' }, h('i', { style: `width:${Math.min(1, c / t) * 100}%` })), h('div', { cls: 'small muted' }, extra || `${Math.min(c, t)} / ${t}`)))); }));
+  m.append(h('h2', {}, `Achievements (${ACH.filter(a => !a[5] && g.ach[a[0]]).length}/12)`), grid(false));
+  m.append(h('h2', {}, `Hard achievements – for people who really know this course (${ACH.filter(a => a[5] && g.ach[a[0]]).length}/13)`), grid(true));
+  // ladder
+  m.append(h('h2', {}, 'Rank ladder'), h('div', { cls: 'card ladder' }, h('div', { cls: 'lrow' + (R.r === 0 ? ' cur' : '') }, badge(0, 36, null), h('b', {}, 'Unranked'), h('span', { cls: 'small muted' }, 'placement · 0 XP')),
+    TIERS.map((T, ti) => { const lo = THRESH[ti * 3]; const cur = R.r > ti * 3 && R.r <= ti * 3 + 3; const locked = R.r <= ti * 3; return h('div', { cls: 'lrow' + (cur ? ' cur' : '') + (locked ? ' locked' : '') }, badge(ti * 3 + 1, 36, null), h('b', {}, T.name), h('span', { cls: 'pips' }, [0, 1, 2].map(d => h('i', { cls: R.r >= ti * 3 + d + 1 ? 'on' : '', title: `${T.name} ${d + 1}: ${THRESH[ti * 3 + d].toLocaleString()} XP` }))), h('span', { cls: 'small muted' }, THRESH.slice(ti * 3, ti * 3 + 3).map(x => x.toLocaleString()).join(' / ') + ' XP')); })));
+  // how to earn
+  m.append(h('h2', {}, 'How you earn XP'), h('div', { cls: 'card' }, h('table', { cls: 't' },
+    [['Correct answer', '10 XP × combo multiplier'], ['Partly correct', '5 XP'], ['Wrong (you still practised)', '2 XP'], ['Question already right twice', 'half XP (no farming)'], ['Combo 3 / 5 / 10 / 20 / 30 in a row', '×1.2 / ×1.5 / ×2 / ×2.5 / ×3'], ['Pass an exam in exam mode (≥ 5.5)', '4 × grade² × length factor (only your best grade counts)']].map(([a, b]) => h('tr', {}, h('td', {}, a), h('td', {}, h('b', {}, b))))),
+    h('p', { cls: 'small muted', style: 'margin:8px 0 0' }, 'Length factor = questions ÷ 30, between 0.4 and 1.2. XP only comes from answering questions and passing exams. Combos never expire.')));
+  const tot = Math.max(1, g.xpQ + g.xpE);
+  m.append(h('h2', {}, 'XP split'), h('div', { cls: 'card' }, h('div', { cls: 'split' }, h('i', { style: `width:${g.xpQ / tot * 100}%;background:var(--accent)` }), h('i', { style: `width:${g.xpE / tot * 100}%;background:#f59e0b` })), h('div', { cls: 'row small', style: 'margin-top:6px' }, h('span', {}, h('i', { cls: 'sw', style: 'background:var(--accent)' }), 'Questions ' + g.xpQ.toLocaleString() + ' XP'), h('span', {}, h('i', { cls: 'sw', style: 'background:#f59e0b' }), 'Exams ' + g.xpE.toLocaleString() + ' XP'))));
+  m.append(h('h2', {}, 'Progress per topic'), h('div', { cls: 'card list' }, TOPICS.map(t => { const ids = ALLIDS().filter(id => ALLQ[id].t === t.id); const right = ids.filter(everRight).length; const [p, n] = topicPct(t.id); return h('div', { cls: 'it' }, h('span', { cls: 'chip t', style: `background:${t.color}` }, 'T' + t.id), h('div', { style: 'flex:1' }, t.name, h('div', { cls: 'bar' }, h('i', { style: `width:${right / ids.length * 100}%;background:${t.color}` }))), h('span', { cls: 'small muted' }, `${right}/${ids.length} right · ${n ? Math.round(p * 100) + '%' : '—'}`)); })));
+};
+function mixedIds() { const ids = ALLIDS().filter(id => !ALLQ[id].exam); const w = id => (!S.q[id] ? 3 : S.q[id].last < 1 ? 4 : (G().qc[id] || 0) >= 2 ? 0.3 : 1); const out = []; const pool = ids.slice(); while (out.length < 10 && pool.length) { const tot = pool.reduce((a, id) => a + w(id), 0); let r = Math.random() * tot, i = 0; for (; i < pool.length; i++) { r -= w(pool[i]); if (r <= 0) break; } out.push(pool.splice(Math.min(i, pool.length - 1), 1)[0]); } return out; }
+function copyText(t) { const done = () => toastQ('Copied! Paste it anywhere.'); if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fallback); else fallback(); function fallback() { const ta = h('textarea', { style: 'position:fixed;left:-9999px' }); ta.value = t; document.body.append(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { toastQ('Copy failed: ' + t); } ta.remove(); } }
+function findCasino() {
+  const g = G(); if (g.found) { location.hash = '#casino'; return; }
+  g.found = true; save(); shell2();
+  popup(h('div', { cls: 'center' }, h('div', { style: 'font-size:56px' }, '🎰'), h('div', { style: 'font-size:24px;font-weight:800' }, 'You found the secret casino!'), h('div', { cls: 'muted' }, `A new "Easter egg" group is in the menu: Casino, Market and Shop. Your wallet: ${money(g.w.cash)} (earned from every correct answer so far). Play money only: it can never buy XP or ranks.`)), 'big');
+}
+
+// ---------- economy helpers ----------
+const savRate = () => (own('bank') ? 0.015 : 0.01);
+function savVal(at = Date.now()) { const s = G().w.sav; return s.bal * Math.exp(savRate() * (at - s.t) / DAY); }
+function savSettle() { const s = G().w.sav; s.bal = Math.round(savVal() * 1e6) / 1e6; s.t = Date.now(); }
+function netWorth() { const w = G().w; let v = w.cash + savVal(); w.bonds.forEach(b => { v += b.amt; }); Object.entries(w.pos).forEach(([k, p]) => { v += p.sh * price(k); }); return v; }
+const BONDS = [['6h', 6 * 36e5, 0.004, '6 hours'], ['1d', DAY, 0.02, '1 day'], ['3d', 3 * DAY, 0.07, '3 days'], ['7d', 7 * DAY, 0.2, '7 days']];
+const maxShields = () => (own('backpack') ? 5 : 2);
+
+// ---------- deterministic stock market (same for everyone) ----------
+const MKT0 = Date.UTC(2026, 11, 1), STEP = 20000;
+const RF = 2e-7, PREM = 6e-7, SIGM = 0.0012, TH = 5e-5;
+const TICK = [
+  { k: 'QDAX', name: 'QDA Index Fund', beta: 1, sig: 0, th: 0, p0: 100, desc: 'Follows the whole market (β = 1).' },
+  { k: 'OUTL', name: 'Outlier Labs', beta: 1.8, sig: 0.0026, th: 3e-5, p0: 40, desc: 'High-risk growth stock: β = 1.8 plus big firm-specific swings.' },
+  { k: 'ROBU', name: 'Robust Holdings', beta: 0.2, sig: 0.0005, th: 5e-5, p0: 60, desc: 'Defensive stock: β = 0.2, barely moves with the market.' }
+];
+function hrand(n) { n = (n ^ 0x9e3779b9) >>> 0; n = Math.imul(n ^ (n >>> 16), 0x85ebca6b); n = Math.imul(n ^ (n >>> 13), 0xc2b2ae35); n ^= n >>> 16; return ((n >>> 0) + 0.5) / 4294967296; }
+function gauss(step, k) { const u = hrand(step * 8 + k * 2 + 1), v = hrand(step * 8 + k * 2 + 2 + 0x5bd1e995); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+const MK = { step: -1, M: 0, E: [0, 0, 0], L: [0, 0, 0], hist: [[], [], []] };
+function mktTo(stepNow) {
+  if (MK.step < 0) { MK.step = 0; MK.L = TICK.map(t => Math.log(t.p0)); MK.hist = TICK.map(() => []); }
+  while (MK.step < stepNow) {
+    const s = ++MK.step; const trend = (RF + PREM) * s;
+    const dM = RF + PREM + SIGM * gauss(s, 0) - TH * (MK.M - trend);
+    MK.M += dM;
+    TICK.forEach((t, i) => { const dE = t.sig * gauss(s, i + 1) - t.th * MK.E[i]; MK.E[i] += dE; MK.L[i] += RF + t.beta * (dM - RF) + dE; const hs = MK.hist[i]; hs.push(MK.L[i]); if (hs.length > 200) hs.shift(); });
+  }
+}
+const stepNow = () => Math.max(0, Math.floor((Date.now() - MKT0) / STEP));
+function price(k) { mktTo(stepNow()); const i = TICK.findIndex(t => t.k === k); return Math.exp(MK.L[i]); }
+function series(k) { mktTo(stepNow()); const i = TICK.findIndex(t => t.k === k); return MK.hist[i].map(Math.exp); }
+
+// ---------- secret pages ----------
+function walletBar(m, cur) {
+  const w = G().w;
+  m.append(h('div', { cls: 'wallet' }, h('div', {}, h('div', { cls: 'small muted' }, 'Cash'), h('b', { id: 'wcash' }, money(w.cash))), h('div', {}, h('div', { cls: 'small muted' }, 'Net worth'), h('b', { id: 'wnet' }, money(netWorth()))), h('div', {}, h('div', { cls: 'small muted' }, 'Shields'), h('b', {}, '🛡️ ' + w.shields + '/' + maxShields())),
+    h('div', { cls: 'seg', style: 'margin-left:auto' }, [['casino', '🎰 Casino'], ['market', '📈 Market'], ['shop', '🛍️ Shop']].map(([r, l]) => h('a', { cls: 'btn sm' + (cur === r ? ' pri' : ''), href: '#' + r }, l)))));
+  m.append(h('p', { cls: 'small muted' }, 'Play money only. It can never buy XP, ranks or grades: those come from answering questions.'));
+}
+function needFound(m) { if (G().found) return false; m.append(h('h1', {}, 'Nothing here'), h('p', { cls: 'muted' }, 'This page does not exist (yet).')); return true; }
+const WHEEL = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26];
+const REDS = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]);
+const colOf = n => n === 0 ? 'green' : REDS.has(n) ? 'red' : 'black';
+function cryptoInt(n) { const lim = Math.floor(4294967296 / n) * n; const a = new Uint32Array(1); do { crypto.getRandomValues(a); } while (a[0] >= lim); return a[0] % n; }
+function betWins(key, n) {
+  const [t, v] = key.split(':'); if (t === 'n') return +v === n ? 36 : 0; if (n === 0) return 0;
+  if (t === 'doz') return Math.ceil(n / 12) === +v ? 3 : 0; if (t === 'col') return ((n - 1) % 3) + 1 === +v ? 3 : 0;
+  const ok = { red: REDS.has(n), black: !REDS.has(n), odd: n % 2 === 1, even: n % 2 === 0, low: n <= 18, high: n >= 19 }[t]; return ok ? 2 : 0;
+}
+const betLabel = k => { const [t, v] = k.split(':'); return t === 'n' ? String(v) : t === 'doz' ? ['1st 12', '2nd 12', '3rd 12'][v - 1] : t === 'col' ? 'Column ' + v : { red: 'Red', black: 'Black', odd: 'Odd', even: 'Even', low: '1–18', high: '19–36' }[t]; };
+let wheelRot = 0, spinning = false, chip = 5;
+function wheelSVG() {
+  const R = 100, n = 37, st = 360 / n; let s = `<svg viewBox="-110 -110 220 220" class="wheel" aria-label="Roulette wheel"><g id="wrot" style="transform:rotate(${wheelRot}deg)">`;
+  WHEEL.forEach((num, i) => { const a0 = (i * st - st / 2 - 90) * Math.PI / 180, a1 = (i * st + st / 2 - 90) * Math.PI / 180; const c = colOf(num) === 'red' ? '#c0262d' : colOf(num) === 'black' ? '#1b1b1f' : '#138a3e';
+    s += `<path d="M0 0 L${R * Math.cos(a0)} ${R * Math.sin(a0)} A${R} ${R} 0 0 1 ${R * Math.cos(a1)} ${R * Math.sin(a1)} Z" fill="${c}" stroke="#d4af37" stroke-width=".6"/>`;
+    const am = (i * st - 90) * Math.PI / 180; s += `<text x="${86 * Math.cos(am)}" y="${86 * Math.sin(am)}" fill="#fff" font-size="8" font-weight="700" text-anchor="middle" dominant-baseline="middle" transform="rotate(${i * st} ${86 * Math.cos(am)} ${86 * Math.sin(am)})">${num}</text>`; });
+  s += `<circle r="62" fill="#5b3a1e" stroke="#d4af37" stroke-width="2"/><circle r="20" fill="#d4af37"/></g><polygon points="0,-96 -7,-110 7,-110" fill="#facc15" stroke="#000" stroke-width="1"/></svg>`;
+  return s;
+}
+ROUTES.casino = (m) => {
+  if (needFound(m)) return; const g = G(); const w = g.w;
+  m.append(h('h1', {}, '🎰 Casino')); walletBar(m, 'casino');
+  if (w.cash < 1 && w.loanDay !== today()) m.append(h('div', { cls: 'key row' }, h('span', { style: 'flex:1' }, 'Broke? Take your free daily student loan (no interest, no payback).'), h('button', { cls: 'btn pri sm', onclick: () => { w.loanDay = today(); pay(25, 'Daily student loan'); save(); route(); } }, 'Take $25')));
+  else if (w.cash < 1) m.append(h('div', { cls: 'key small' }, 'Out of cash. Answer questions to earn more: $2 × combo multiplier per correct answer.'));
+  // ---- roulette ----
+  const RS = w.roul; const card = h('div', { cls: 'card' }); m.append(card);
+  card.append(h('h2', { style: 'margin-top:0' }, 'Roulette (European, single zero)'));
+  const wheelBox = h('div', { cls: 'wheelbox', html: wheelSVG() });
+  const result = h('div', { cls: 'rres', 'aria-live': 'polite' }, RS.last.length ? 'Last: ' + RS.last[0] : 'Place your bets');
+  const hist = () => h('div', { cls: 'rhist' }, RS.last.slice(0, 14).map(n => h('span', { cls: 'rn ' + colOf(n) }, n)));
+  const histBox = h('div', {}, hist());
+  const totalBet = () => Object.values(RS.bets).reduce((a, b) => a + b, 0);
+  const betInfo = h('div', { cls: 'small' });
+  const chips = [1, 5, 10, 25, 100].concat(own('vip') ? [250, 1000] : []);
+  const chipRow = h('div', { cls: 'row' }, h('span', { cls: 'small muted' }, 'Chip:'), chips.map(c => h('button', { cls: 'chipb' + (chip === c ? ' on' : ''), 'data-c': c, onclick: e => { chip = c; chipRow.querySelectorAll('.chipb').forEach(b => b.classList.toggle('on', +b.dataset.c === c)); } }, '$' + c)));
+  const cells = {};
+  const place = (k, add) => { if (spinning) return; if (add) { if (w.cash < chip) { toastQ('Not enough cash for a $' + chip + ' chip'); return; } w.cash = Math.round((w.cash - chip) * 100) / 100; RS.bets[k] = (RS.bets[k] || 0) + chip; } else { const cur = RS.bets[k] || 0; if (!cur) return; const back = Math.min(chip, cur); RS.bets[k] = cur - back; w.cash += back; if (!RS.bets[k]) delete RS.bets[k]; } save(); paint(); };
+  const cell = (k, label, cls) => { let lp = null; const c = h('button', { cls: 'bt ' + (cls || ''), type: 'button', 'aria-label': 'Bet on ' + betLabel(k), onclick: () => place(k, true), oncontextmenu: e => { e.preventDefault(); place(k, false); }, ontouchstart: () => { lp = setTimeout(() => { lp = 'x'; place(k, false); }, 550); }, ontouchend: e => { if (lp === 'x') e.preventDefault(); clearTimeout(lp); lp = null; } }, h('span', {}, label), h('i', { cls: 'stack' })); cells[k] = c; return c; };
+  const tbl = h('div', { cls: 'rtable' });
+  tbl.append(cell('n:0', '0', 'zero green'));
+  for (let col = 1; col <= 12; col++) for (let row = 3; row >= 1; row--) { const n = (col - 1) * 3 + row; const c = cell('n:' + n, String(n), colOf(n)); c.style.gridColumn = col + 1; c.style.gridRow = 4 - row; tbl.append(c); }
+  [3, 2, 1].forEach((v, i) => { const c = cell('col:' + v, '2:1', 'out'); c.style.gridColumn = 14; c.style.gridRow = i + 1; tbl.append(c); });
+  [1, 2, 3].forEach(v => { const c = cell('doz:' + v, ['1st 12', '2nd 12', '3rd 12'][v - 1], 'out'); c.style.gridColumn = `${(v - 1) * 4 + 2} / span 4`; c.style.gridRow = 4; tbl.append(c); });
+  [['low', '1–18'], ['even', 'Even'], ['red', 'Red'], ['black', 'Black'], ['odd', 'Odd'], ['high', '19–36']].forEach(([k, l], i) => { const c = cell(k, l, 'out ' + (k === 'red' ? 'redo' : k === 'black' ? 'blacko' : '')); c.style.gridColumn = `${i * 2 + 2} / span 2`; c.style.gridRow = 5; tbl.append(c); });
+  const paint = () => { Object.entries(cells).forEach(([k, c]) => { const v = RS.bets[k]; c.querySelector('.stack').textContent = v ? '$' + v : ''; c.classList.toggle('has', !!v); }); betInfo.textContent = `On the table: ${money0(totalBet())} · cash ${money(w.cash)}`; const wc = $('#wcash'); if (wc) wc.textContent = money(w.cash); const wn = $('#wnet'); if (wn) wn.textContent = money(netWorth()); };
+  const spin = () => {
+    if (spinning) return; const tb = totalBet(); if (!tb) { toastQ('Place a bet first (click the table)'); return; }
+    spinning = true; const n = cryptoInt(37); const idx = WHEEL.indexOf(n); const st = 360 / 37;
+    const target = -(idx * st); const cur = ((wheelRot % 360) + 360) % 360; wheelRot = wheelRot - cur + 360 * 5 + ((target % 360) + 360) % 360 + (wheelRot > 0 ? 360 : 0);
+    const gEl = wheelBox.querySelector('#wrot'); gEl.style.transition = RM() ? 'none' : 'transform 3.6s cubic-bezier(.17,.67,.2,1)'; gEl.style.transform = `rotate(${wheelRot}deg)`;
+    const done = () => {
+      let win = 0; Object.entries(RS.bets).forEach(([k, v]) => { win += v * betWins(k, n); });
+      w.stats.spins++; w.stats.wag += tb; w.stats.won += win; if (win) w.cash = Math.round((w.cash + win) * 100) / 100; whist(g, win - tb, `Roulette: ${n} ${colOf(n)}`);
+      RS.last.unshift(n); RS.last.length = Math.min(RS.last.length, 30); RS.prev = Object.assign({}, RS.bets); RS.bets = {}; spinning = false; save();
+      result.innerHTML = ''; result.append(h('span', { cls: 'rn big ' + colOf(n) }, n), ' ', win ? h('b', { style: 'color:var(--ok)' }, `You win ${money0(win)} (net ${money0(win - tb)})`) : h('b', { style: 'color:var(--bad)' }, `No win · −${money0(tb)}`));
+      if (win >= tb * 10) banner(`🎉 ${money0(win)}!`, '#16a34a');
+      histBox.innerHTML = ''; histBox.append(hist()); statsEl.textContent = statTxt(); paint();
+    };
+    setTimeout(done, RM() ? 50 : 3700);
+  };
+  const statTxt = () => `Spins ${w.stats.spins} · wagered ${money0(w.stats.wag)} · paid out ${money0(w.stats.won)} · net ${money0(w.stats.won - w.stats.wag)}`;
+  const statsEl = h('div', { cls: 'small muted' }, statTxt());
+  card.append(h('div', { cls: 'rwrap' }, h('div', { cls: 'center' }, wheelBox, result, histBox), h('div', { style: 'flex:1;min-width:0' }, chipRow, h('div', { cls: 'tw', style: 'margin:10px 0' }, tbl), betInfo,
+    h('div', { cls: 'row', style: 'margin-top:8px' }, h('button', { cls: 'btn pri', onclick: spin }, '🎡 Spin'), h('button', { cls: 'btn', onclick: () => { if (spinning) return; w.cash += totalBet(); RS.bets = {}; save(); paint(); } }, 'Clear'),
+      h('button', { cls: 'btn', onclick: () => { if (spinning) return; const need = Object.values(RS.prev).reduce((a, b) => a + b, 0); if (!need) return toastQ('No previous bet'); if (w.cash < need) return toastQ('Not enough cash to rebet'); w.cash -= need; Object.entries(RS.prev).forEach(([k, v]) => { RS.bets[k] = (RS.bets[k] || 0) + v; }); save(); paint(); } }, 'Rebet'),
+      h('button', { cls: 'btn', onclick: () => { if (spinning) return; const need = totalBet(); if (!need) return; if (w.cash < need) return toastQ('Not enough cash to double'); w.cash -= need; Object.keys(RS.bets).forEach(k => { RS.bets[k] *= 2; }); save(); paint(); } }, 'Double')),
+    h('p', { cls: 'small muted' }, 'Click a field to add the chosen chip; right-click (or long-press on phone) removes it. Numbers pay 35:1, dozens/columns 2:1, red/black, odd/even and 1–18/19–36 pay 1:1. Zero makes all outside bets lose.'), statsEl)));
+  paint();
+  // ---- multiplier dice ----
+  const DICE = [[0.01, 2695], [0.25, 1500], [0.5, 2000], [1, 1400], [1.5, 1000], [2, 700], [3, 400], [5, 200], [10, 80], [25, 20], [100, 5]];
+  const EV = DICE.reduce((a, [m2, p]) => a + m2 * p / 10000, 0);
+  const stakeIn = h('input', { type: 'text', inputmode: 'decimal', value: '10', 'aria-label': 'Stake', style: 'width:120px' });
+  const die = h('div', { cls: 'die' }, '×?'); const dres = h('div', { 'aria-live': 'polite', cls: 'small' });
+  const roll = () => {
+    const st = parseNum(stakeIn.value); if (!st || st <= 0) return toastQ('Enter a stake'); if (st > w.cash + 1e-9) return toastQ('Not enough cash');
+    w.cash = Math.round((w.cash - st) * 100) / 100; save(); paint();
+    let r = cryptoInt(10000), mult = 0; for (const [mm, p] of DICE) { if (r < p) { mult = mm; break; } r -= p; }
+    const land = () => { const win = Math.round(st * mult * 100) / 100; w.cash = Math.round((w.cash + win) * 100) / 100; whist(g, win - st, `Dice ×${mult}`); save(); die.textContent = '×' + mult; die.className = 'die ' + (mult >= 10 ? 'jack' : mult >= 1 ? 'up' : 'down'); dres.textContent = `Stake ${money(st)} × ${mult} = ${money(win)} (net ${money(win - st)})`; if (mult >= 10) banner(`💥 JACKPOT ×${mult}! +${money0(win)}`, '#f59e0b'); paint(); };
+    if (RM()) return land(); let k = 0; die.className = 'die rolling'; const iv = setInterval(() => { die.textContent = '×' + DICE[cryptoInt(DICE.length)][0]; if (++k > 14) { clearInterval(iv); land(); } }, 80);
+  };
+  const setFrac = f => { stakeIn.value = (Math.floor(w.cash * f * 100) / 100).toFixed(2); };
+  m.append(h('div', { cls: 'card' }, h('h2', { style: 'margin-top:0' }, '🎲 Multiplier dice'), h('div', { cls: 'row' }, die, h('div', {}, h('div', { cls: 'row' }, h('label', { cls: 'small' }, 'Stake $ ', stakeIn), h('button', { cls: 'btn sm', onclick: () => setFrac(0.1) }, '10%'), h('button', { cls: 'btn sm', onclick: () => setFrac(0.25) }, '25%'), h('button', { cls: 'btn sm', onclick: () => setFrac(0.5) }, 'Half'), h('button', { cls: 'btn sm', onclick: () => setFrac(1) }, 'All-in')), h('button', { cls: 'btn pri', style: 'margin-top:8px', onclick: roll }, 'Roll'), dres)),
+    h('details', { style: 'margin-top:10px' }, h('summary', {}, 'Odds and expected value'), h('table', { cls: 't' }, h('tr', {}, h('th', {}, 'Multiplier'), h('th', {}, 'Chance'), h('th', {}, 'Contribution to EV')), DICE.map(([mm, p]) => h('tr', {}, h('td', {}, '×' + mm), h('td', {}, (p / 100).toFixed(2) + '%'), h('td', {}, (mm * p / 10000).toFixed(4))))),
+      h('p', { cls: 'small' }, `Expected value per $1 = ${EV.toFixed(4)} → you lose about ${((1 - EV) * 100).toFixed(1)} cents per dollar on average (house edge ≈ 3%).`))));
+  m.append(h('div', { cls: 'card' }, h('h2', { style: 'margin-top:0' }, '📉 Why the house wins'), h('p', {}, 'A straight-up bet on one number wins with chance 1/37 and pays 35:1. Expected value of a $1 bet:'), h('p', { html: 'E = (1/37) × (+35) + (36/37) × (−1) = (35 − 36)/37 = <b>−1/37 ≈ −$0.027</b>' }), h('p', { cls: 'small' }, 'Every roulette bet has the same EV of −1/37 (red/black: 18/37 × 1 − 19/37 × 1 = −1/37). The green zero is the house edge. Worked example: 100 spins of $10 on red → you expect to lose 100 × 10 / 37 ≈ $27. Short-run luck varies; the long-run average does not. Same idea as a sampling distribution: the more spins, the closer your average gets to the expected value.')));
+};
+ROUTES.market = (m) => {
+  if (needFound(m)) return; const g = G(); const w = g.w;
+  m.append(h('h1', {}, '📈 Market')); walletBar(m, 'market');
+  const amt = (ph) => h('input', { type: 'text', inputmode: 'decimal', placeholder: ph || 'Amount $', style: 'width:130px', 'aria-label': ph || 'Amount' });
+  // savings
+  const sv = savVal(); const r = savRate(); const sIn = amt();
+  const live = h('b', {}, money(sv));
+  m.append(h('div', { cls: 'card' }, h('h2', { style: 'margin-top:0' }, '🏦 Savings account'), h('div', { cls: 'row', style: 'gap:28px' }, h('div', {}, h('div', { cls: 'small muted' }, 'Balance'), live), h('div', {}, h('div', { cls: 'small muted' }, 'Interest'), h('b', {}, (r * 100).toFixed(1) + '% per day, compounded continuously')), h('div', {}, h('div', { cls: 'small muted' }, 'Earning now'), h('b', { id: 'sph' }, '$' + (sv * (Math.exp(r / 24) - 1)).toFixed(4) + ' per hour'))),
+    h('p', { cls: 'small', html: `FV = PV · e<sup>rt</sup>: ${money(sv)} today → ${money(sv * Math.exp(r * 7))} in 7 days (r = ${r}, t in days).` }),
+    h('div', { cls: 'row' }, sIn, h('button', { cls: 'btn sm', onclick: () => { const v = parseNum(sIn.value); if (!v || v <= 0 || v > w.cash) return toastQ('Check the amount'); savSettle(); w.sav.bal += v; w.cash -= v; whist(g, -v, 'Deposit to savings'); save(); route(); } }, 'Deposit'), h('button', { cls: 'btn sm', onclick: () => { const v = parseNum(sIn.value); savSettle(); if (!v || v <= 0 || v > w.sav.bal + 1e-9) return toastQ('Check the amount'); w.sav.bal -= v; w.cash += v; whist(g, v, 'Withdraw from savings'); save(); route(); } }, 'Withdraw'), h('button', { cls: 'btn sm', onclick: () => { savSettle(); const v = Math.floor(w.sav.bal * 100) / 100; if (!v) return; w.sav.bal -= v; w.cash += v; whist(g, v, 'Withdraw all savings'); save(); route(); } }, 'Withdraw all'))));
+  const sIv = setInterval(() => { if (!document.body.contains(live)) return clearInterval(sIv); live.textContent = money(savVal()); }, 1000);
+  // bonds
+  const bIn = amt(); const bonds = h('div', { cls: 'list' });
+  w.bonds.forEach((b, i) => { const left = b.end - Date.now(); const mat = left <= 0; bonds.append(h('div', { cls: 'it' }, h('div', { style: 'flex:1' }, `${money(b.amt)} · ${b.label} at +${(b.rate * 100).toFixed(1)}%`, h('div', { cls: 'small muted' }, mat ? 'Matured: collect ' + money(b.amt * (1 + b.rate)) : 'Matures in ' + dur(left))),
+    mat ? h('button', { cls: 'btn pri sm', onclick: () => { const v = Math.round(b.amt * (1 + b.rate) * 100) / 100; w.bonds.splice(i, 1); w.cash += v; whist(g, v, 'Bond matured'); save(); route(); } }, 'Collect') : h('button', { cls: 'btn sm', onclick: () => { const v = Math.round(b.amt * 0.95 * 100) / 100; w.bonds.splice(i, 1); w.cash += v; whist(g, v, 'Bond sold early (−5%)'); save(); route(); } }, 'Sell early (−5%)'))); });
+  m.append(h('div', { cls: 'card' }, h('h2', { style: 'margin-top:0' }, '📜 Bonds'), h('p', { cls: 'small muted' }, 'Lock money for a fixed time at a fixed return. Selling early costs 5% of the principal.'),
+    h('div', { cls: 'row' }, bIn, BONDS.map(([k, ms, rt, l]) => h('button', { cls: 'btn sm', onclick: () => { const v = parseNum(bIn.value); if (!v || v <= 0 || v > w.cash) return toastQ('Check the amount'); w.cash -= v; w.bonds.push({ amt: v, rate: rt, start: Date.now(), end: Date.now() + ms, label: l }); whist(g, -v, 'Bought ' + l + ' bond'); save(); route(); } }, `${l} +${(rt * 100).toFixed(1)}%`))), w.bonds.length ? bonds : h('div', { cls: 'small muted', style: 'margin-top:8px' }, 'No bonds yet.')));
+  // stocks
+  const fee = own('zerofee') ? 0 : 0.005; const stepsHour = 180; mktTo(stepNow());
+  const sc = h('div', { cls: 'card' }, h('h2', { style: 'margin-top:0' }, '📊 Stocks'), h('p', { cls: 'small', html: `Prices move every 20 seconds, also while the page is closed, and everyone sees the same market. Returns follow CAPM: <b>r = r<sub>f</sub> + β(r<sub>m</sub> − r<sub>f</sub>) + ε</b>. β measures how strongly a stock moves with the market; ε is firm-specific noise with mean 0. Expected return per day: E[r] = r<sub>f</sub> + β·(market premium) with r<sub>f</sub> = ${(RF * 4320 * 100).toFixed(3)}% and premium ${(PREM * 4320 * 100).toFixed(3)}%. Trading fee ${fee ? '0.5%' : '0% (zero-fee broker)'}. Simulation: the market is pulled back to its long-run trend.` }));
+  TICK.forEach(t => {
+    const ps = series(t.k); const p = ps[ps.length - 1]; const p1 = ps[Math.max(0, ps.length - 1 - stepsHour)]; const ch = (p / p1 - 1) * 100; const pos = w.pos[t.k] || { sh: 0, cost: 0 };
+    const val = pos.sh * p; const pl = val - pos.cost; const inp = amt('$ amount');
+    const er = (RF + t.beta * PREM) * 4320 * 100;
+    sc.append(h('div', { cls: 'stock' }, h('div', { style: 'min-width:180px' }, h('b', {}, t.k), ' ', h('span', { cls: 'small muted' }, t.name), h('div', { style: 'font-size:22px;font-weight:800' }, money(p)), h('div', { cls: 'small', style: `color:${ch >= 0 ? 'var(--ok)' : 'var(--bad)'}` }, (ch >= 0 ? '▲ ' : '▼ ') + ch.toFixed(2) + '% last hour'), h('div', { cls: 'small muted' }, `β ${t.beta} · E[r] ≈ ${er.toFixed(3)}%/day`)),
+      h('div', { html: spark(ps.slice(-180)), style: 'flex:1;min-width:160px' }),
+      h('div', { style: 'min-width:220px' }, h('div', { cls: 'small' }, pos.sh ? `${pos.sh.toFixed(4)} sh · value ${money(val)} · P&L ` : 'No position', pos.sh ? h('b', { style: `color:${pl >= 0 ? 'var(--ok)' : 'var(--bad)'}` }, money(pl)) : null), h('div', { cls: 'small muted' }, t.desc),
+        h('div', { cls: 'row', style: 'margin-top:6px' }, inp, h('button', { cls: 'btn sm', onclick: () => { const v = parseNum(inp.value); if (!v || v <= 0 || v > w.cash) return toastQ('Check the amount'); const sh = v * (1 - fee) / p; const P = w.pos[t.k] || (w.pos[t.k] = { sh: 0, cost: 0 }); P.sh += sh; P.cost += v; w.cash -= v; whist(g, -v, `Bought ${t.k}`); save(); route(); } }, 'Buy'),
+          h('button', { cls: 'btn sm', onclick: () => { const v = parseNum(inp.value); const P = w.pos[t.k]; if (!P || !v || v <= 0 || v > P.sh * p + 1e-9) return toastQ('Check the amount'); const sh = v / p; P.cost *= (1 - sh / P.sh); P.sh -= sh; const got = v * (1 - fee); w.cash += got; whist(g, got, `Sold ${t.k}`); if (P.sh < 1e-9) delete w.pos[t.k]; save(); route(); } }, 'Sell'),
+          pos.sh ? h('button', { cls: 'btn sm', onclick: () => { const got = pos.sh * p * (1 - fee); delete w.pos[t.k]; w.cash += got; whist(g, got, `Sold all ${t.k}`); save(); route(); } }, 'Sell all') : null))));
+  });
+  m.append(sc);
+  const sIv2 = setInterval(() => { if (!document.body.contains(sc)) return clearInterval(sIv2); if (stepNow() > MK.step && !document.activeElement.closest('.stock') && !document.activeElement.closest('.card input')) { const y = window.scrollY; route(); window.scrollTo(0, y); } }, 5000);
+  m.append(h('div', { cls: 'card' }, h('h2', { style: 'margin-top:0' }, '🧾 Wallet history (last 40)'), w.hist.length ? h('table', { cls: 't' }, w.hist.map(x => h('tr', {}, h('td', { cls: 'small muted' }, new Date(x.t).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })), h('td', {}, x.why), h('td', { style: `text-align:right;color:${x.d >= 0 ? 'var(--ok)' : 'var(--bad)'}` }, (x.d >= 0 ? '+' : '') + money(x.d))))) : h('div', { cls: 'muted small' }, 'No transactions yet.')));
+};
+function dur(ms) { const d = Math.floor(ms / DAY), hh = Math.floor(ms % DAY / 36e5), mm = Math.floor(ms % 36e5 / 6e4); return (d ? d + 'd ' : '') + hh + 'h ' + mm + 'm'; }
+function spark(ps) { if (ps.length < 2) return ''; const mn = Math.min(...ps), mx = Math.max(...ps); const W = 200, H = 50; const pts = ps.map((p, i) => `${(i / (ps.length - 1) * W).toFixed(1)},${(H - (p - mn) / ((mx - mn) || 1) * (H - 4) - 2).toFixed(1)}`).join(' '); const up = ps[ps.length - 1] >= ps[0]; return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="50" preserveAspectRatio="none" aria-label="Price over the last hour"><polyline points="${pts}" fill="none" stroke="${up ? '#16a34a' : '#dc2626'}" stroke-width="2"/></svg>`; }
+
+// ---------- shop ----------
+const SHOP = [
+  ['Lifetime upgrades', [
+    ['tutor', 'Tutor pay', '+50% cash per correct answer', 400], ['professor', 'Professor pay', '+100% cash per correct answer (needs Tutor pay)', 1500, 'tutor'], ['dividend', 'Dividend', '+$40 on your daily paycheck', 1000],
+    ['bank', 'Better bank', 'Savings earn 1.5% per day', 600], ['zerofee', 'Zero-fee broker', 'No 0.5% stock trading fee', 700], ['vip', 'VIP table', '$250 and $1,000 roulette chips', 800], ['backpack', 'Shield backpack', 'Carry 5 streak shields instead of 2', 500]]],
+  ['Combo meter skins', [['skin:neon', 'Neon', 'Glowing neon meter', 150], ['skin:pixel', 'Pixel', 'Retro 8-bit meter', 300], ['skin:ice', 'Ice', 'Frosty glass meter', 450], ['skin:gold', 'Gold', 'Solid gold meter', 600]]],
+  ['Combo icons', [['icon:⚡', '⚡ Lightning', 'Instead of 🔥', 100], ['icon:🌟', '🌟 Star', 'Instead of 🔥', 250], ['icon:🚀', '🚀 Rocket', 'Instead of 🔥', 400], ['icon:💎', '💎 Diamond', 'Instead of 🔥', 600], ['icon:👑', '👑 Crown', 'Instead of 🔥', 800]]],
+  ['Badge frames', [['frame:silver', 'Silver frame', 'Around your rank badge', 200], ['frame:gold', 'Gold frame', 'Around your rank badge', 500], ['frame:rainbow', 'Rainbow ring', 'Animated rainbow frame', 900]]],
+  ['Profile titles', [['title:p < .05', '"p < .05"', 'Shown under your name and in the sidebar', 100], ['title:Significant Other', '"Significant Other"', '', 200], ['title:The Outlier', '"The Outlier"', '', 300], ['title:Eigenvalue > 1', '"Eigenvalue > 1"', '', 450], ['title:Regression to the Mean', '"Regression to the Mean"', '', 600], ['title:Mr./Ms. Robust', '"Mr./Ms. Robust"', '', 800], ['title:Type I Error', '"Type I Error"', '', 1000], ['title:Fully Mediated', '"Fully Mediated"', '', 1400], ['title:The Grand Mean', '"The Grand Mean"', '', 2000]]],
+  ['Portal accent colours', [['accent:emerald', 'Emerald', 'Light + dark', 300], ['accent:violet', 'Violet', 'Light + dark', 300], ['accent:rose', 'Rose', 'Light + dark', 300], ['accent:amber', 'Amber', 'Light + dark', 300]]],
+  ['Calculator', [['lcd', 'Retro LCD skin', 'Green LCD look for the 🧮 calculator', 250]]]
+];
+const ACC = { emerald: '#059669', violet: '#7c3aed', rose: '#e11d48', amber: '#d97706' };
+function preview(k) {
+  const [t, v] = k.split(':');
+  if (t === 'skin') return h('div', { cls: 'meter mini sk-' + v, style: '--mc:#ef4444' }, h('span', { cls: 'm-num' }, '12'), h('span', { cls: 'm-mult' }, '×2'));
+  if (t === 'icon') return h('div', { style: 'font-size:30px' }, v);
+  if (t === 'frame') return badge(Math.max(1, rankIdx(G().xp)), 44, v);
+  if (t === 'accent') return h('span', { cls: 'dotc', style: `background:${ACC[v]}` });
+  if (t === 'title') return h('div', { cls: 'rc-title' }, v);
+  if (k === 'lcd') return h('div', { cls: 'lcdprev' }, '12.345');
+  if (k === 'shield') return h('div', { style: 'font-size:30px' }, '🛡️');
+  return h('div', { style: 'font-size:28px' }, { tutor: '🧑‍🏫', professor: '🎓', dividend: '💵', bank: '🏦', zerofee: '🆓', vip: '💳', backpack: '🎒' }[k] || '⭐');
+}
+function applyCosmetics() {
+  const eq = (S.g && S.g.w.eq) || {}; const d = document.documentElement;
+  if (eq.accent) d.dataset.accent = eq.accent; else delete d.dataset.accent;
+  const c = $('.calc'); if (c) c.classList.toggle('lcd', !!eq.lcd);
+}
+ROUTES.shop = (m) => {
+  if (needFound(m)) return; const g = G(); const w = g.w;
+  m.append(h('h1', {}, '🛍️ Shop')); walletBar(m, 'shop');
+  const buy = (k, price, why) => { if (w.cash < price) return toastQ('Not enough cash: answer more questions!'); w.cash -= price; whist(g, -price, 'Shop: ' + why); return true; };
+  m.append(h('div', { cls: 'card row' }, preview('shield'), h('div', { style: 'flex:1' }, h('b', {}, 'Streak shield · $250'), h('div', { cls: 'small muted' }, `Saves a combo of 3+ from one wrong answer (the answer still counts as wrong). You carry ${w.shields}/${maxShields()}.`)), h('button', { cls: 'btn pri sm', disabled: w.shields >= maxShields(), onclick: () => { if (w.shields >= maxShields()) return; if (buy('shield', 250, 'streak shield')) { w.shields++; save(); route(); } } }, w.shields >= maxShields() ? 'Full' : 'Buy $250')));
+  SHOP.forEach(([grp, items]) => {
+    m.append(h('h2', {}, grp), h('div', { cls: 'shopgrid' }, items.map(([k, name, desc, pr, needs]) => {
+      const has = !!w.own[k]; const [t, v] = k.split(':'); const eqKey = v ? t : (k === 'lcd' ? 'lcd' : null); const equipped = eqKey && (v ? w.eq[eqKey] === v : !!w.eq.lcd);
+      let btn;
+      if (!has) btn = h('button', { cls: 'btn pri sm', disabled: needs && !w.own[needs], onclick: () => { if (needs && !w.own[needs]) return; if (buy(k, pr, name)) { w.own[k] = Date.now(); if (eqKey) { if (v) w.eq[eqKey] = v; else w.eq.lcd = true; } save(); applyCosmetics(); shell2(); route(); toastQ('Bought ' + name); } } }, needs && !w.own[needs] ? 'Needs Tutor pay' : 'Buy ' + money0(pr));
+      else if (eqKey) btn = h('button', { cls: 'btn sm' + (equipped ? ' pri' : ''), onclick: () => { if (v) { if (equipped) delete w.eq[eqKey]; else w.eq[eqKey] = v; } else w.eq.lcd = !w.eq.lcd; save(); applyCosmetics(); shell2(); route(); } }, equipped ? 'Equipped ✓ (unequip)' : 'Equip');
+      else btn = h('span', { cls: 'chip', style: 'background:var(--ok-soft);color:var(--ok)' }, 'Owned ✓');
+      return h('div', { cls: 'card shopit' + (has ? ' owned' : '') }, h('div', { cls: 'pv' }, preview(k)), h('b', {}, name), h('div', { cls: 'small muted', style: 'flex:1' }, desc), btn);
+    })));
+  });
+};
+
+// ---------- scientific calculator ----------
+function calcEval(src, deg, ans) {
+  const s = src.replace(/\s+/g, '').replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/π/g, 'p').replace(/√/g, 'r');
+  let i = 0; const peek = () => s[i]; const eat = c => { if (s[i] === c) { i++; return true; } return false; };
+  const toRad = x => deg ? x * Math.PI / 180 : x;
+  const FN = { sin: x => Math.sin(toRad(x)), cos: x => Math.cos(toRad(x)), tan: x => Math.tan(toRad(x)), ln: Math.log, log: Math.log10, r: Math.sqrt };
+  function expr() { let v = term(); for (;;) { if (eat('+')) v += term(); else if (eat('-')) v -= term(); else return v; } }
+  const startsPrimary = () => { const c = peek(); return c != null && (/[0-9.,(pe]/.test(c) || c === 'r' || s.startsWith('sin', i) || s.startsWith('cos', i) || s.startsWith('tan', i) || s.startsWith('ln', i) || s.startsWith('log', i) || s.startsWith('Ans', i)); };
+  function term() { let v = unary(); for (;;) { if (eat('*')) v *= unary(); else if (eat('/')) v /= unary(); else if (startsPrimary()) v *= unary(); else return v; } }
+  function unary() { if (eat('-')) return -unary(); if (eat('+')) return unary(); return power(); }
+  function power() { const b = postfix(); if (eat('^')) return Math.pow(b, unary()); return b; }
+  function postfix() { let v = primary(); for (;;) { if (eat('²')) v = v * v; else if (eat('%')) v = v / 100; else return v; } }
+  function primary() {
+    if (eat('(')) { const v = expr(); eat(')'); return v; }
+    for (const f of ['sin', 'cos', 'tan', 'log', 'ln']) if (s.startsWith(f, i)) { i += f.length; return FN[f](primary2()); }
+    if (eat('r')) return FN.r(primary2());
+    if (s.startsWith('Ans', i)) { i += 3; return ans || 0; }
+    if (eat('p')) return Math.PI;
+    if (peek() === 'e' && s[i + 1] !== 'x') { i++; return Math.E; }
+    const m = /^(\d+(?:[.,]\d*)?|[.,]\d+)(?:E(-?\d+))?/.exec(s.slice(i)); if (!m) throw new Error('syntax');
+    i += m[0].length; return parseFloat(m[1].replace(',', '.')) * (m[2] ? Math.pow(10, +m[2]) : 1);
+  }
+  function primary2() { if (eat('-')) return -primary2(); return postfix(); }
+  const v = expr(); if (i < s.length) throw new Error('syntax'); return v;
+}
+const fmtNum = v => { if (!isFinite(v)) return 'Math ERROR'; const a = Math.abs(v); if (a !== 0 && (a >= 1e10 || a < 1e-6)) return v.toExponential(6).replace(/\.?0+e/, 'e'); return String(Math.round(v * 1e10) / 1e10); };
+function calcInit() {
+  const C = (S.calc = S.calc || { open: false, x: null, y: null, w: 300, h: 430, deg: true, hist: [] });
+  const btn = h('button', { cls: 'calcbtn', type: 'button', title: 'Calculator (Alt+C)', 'aria-label': 'Open calculator (Alt+C)', onclick: () => toggleCalc() }, '🧮');
+  document.body.append(btn);
+  const inp = h('input', { type: 'text', cls: 'cin', 'aria-label': 'Calculator input', autocomplete: 'off', spellcheck: 'false' });
+  const prev = h('div', { cls: 'cprev', 'aria-live': 'polite' });
+  const hist = h('div', { cls: 'chist' });
+  let ans = C.ans || 0, justEval = false;
+  const upd = () => { const t = inp.value.trim(); if (!t) { prev.textContent = ''; return; } try { prev.textContent = '= ' + fmtNum(calcEval(t, C.deg, ans)); } catch (e) { prev.textContent = ''; } };
+  const insert = (txt) => { if (justEval) { if (/^[0-9.,(√πe]|^sin|^cos|^tan|^ln|^log/.test(txt)) inp.value = ''; else if (/^[+\-×÷^²%*/]/.test(txt)) inp.value = 'Ans'; justEval = false; } const st = inp.selectionStart ?? inp.value.length, en = inp.selectionEnd ?? inp.value.length; inp.value = inp.value.slice(0, st) + txt + inp.value.slice(en); const p = st + txt.length; inp.setSelectionRange(p, p); inp.focus(); upd(); };
+  const drawHist = () => { hist.innerHTML = ''; C.hist.slice(0, 6).forEach(x => hist.append(h('button', { type: 'button', title: x[0], onclick: () => insert(x[1]) }, x[0] + ' = ', h('b', {}, x[1])))); };
+  const equals = () => { const t = inp.value.trim(); if (!t) return; try { const v = calcEval(t, C.deg, ans); if (!isFinite(v)) throw 0; ans = v; C.ans = v; const r = fmtNum(v); C.hist.unshift([t, r]); C.hist.length = Math.min(C.hist.length, 12); inp.value = r; prev.textContent = ''; justEval = true; save(); drawHist(); } catch (e) { prev.textContent = 'Syntax ERROR'; } };
+  inp.addEventListener('input', e => { if (justEval && e.inputType === 'insertText') { const ch = e.data || ''; const v = inp.value; if (/[0-9.,(]/.test(ch)) inp.value = ch; else if (/[+\-*/^%]/.test(ch)) inp.value = 'Ans' + ch; justEval = false; void v; } upd(); });
+  inp.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); equals(); } else if (e.key === 'Escape') { e.preventDefault(); toggleCalc(false); } else if (e.key === 'Backspace' || e.key === 'ArrowLeft' || e.key === 'ArrowRight') justEval = false; });
+  const degB = h('button', { type: 'button', cls: 'cb fn' }, C.deg ? 'DEG' : 'RAD'); degB.onclick = () => { C.deg = !C.deg; degB.textContent = C.deg ? 'DEG' : 'RAD'; save(); upd(); };
+  const K2 = [['sin', 'sin('], ['cos', 'cos('], ['tan', 'tan('], ['ln', 'ln('], ['log', 'log('], ['eˣ', 'e^('], ['x²', '²'], ['√', '√('], ['^', '^'], ['1/x', '^(-1)'], ['(', '('], [')', ')'], ['7', '7'], ['8', '8'], ['9', '9'], ['÷', '÷'], ['%', '%'], ['4', '4'], ['5', '5'], ['6', '6'], ['×', '×'], ['π', 'π'], ['1', '1'], ['2', '2'], ['3', '3'], ['−', '−'], ['e', 'e'], ['0', '0'], [',', ','], ['EXP', 'E'], ['+', '+'], ['Ans', 'Ans'], ['(−)', '-']];
+  const pad = h('div', { cls: 'cpad' }, K2.map(([l, v]) => h('button', { type: 'button', cls: 'cb' + (/^[0-9,]$/.test(l) ? ' num' : /^[÷×−+]$/.test(l) ? ' op' : ' fn'), onclick: () => insert(v) }, l)), degB,
+    h('button', { type: 'button', cls: 'cb fn', onclick: () => { inp.value = ''; justEval = false; upd(); inp.focus(); } }, 'AC'), h('button', { type: 'button', cls: 'cb fn', onclick: () => { inp.value = inp.value.slice(0, -1); justEval = false; upd(); inp.focus(); } }, '⌫'), h('button', { type: 'button', cls: 'cb eq', onclick: equals }, '='));
+  const bar = h('div', { cls: 'cbar' }, h('b', {}, '🧮 Calculator'), h('span', { cls: 'small muted', style: 'margin-left:6px' }, 'Alt+C'), h('button', { type: 'button', cls: 'cx', 'aria-label': 'Close calculator', onclick: () => toggleCalc(false) }, '×'));
+  const win = h('div', { cls: 'calc', role: 'dialog', 'aria-label': 'Scientific calculator' }, bar, h('div', { cls: 'cscreen' }, inp, prev), hist, pad);
+  document.body.append(win);
+  // drag
+  let dr = null;
+  bar.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; dr = { x: e.clientX - win.offsetLeft, y: e.clientY - win.offsetTop }; bar.setPointerCapture(e.pointerId); });
+  bar.addEventListener('pointermove', e => { if (!dr) return; C.x = e.clientX - dr.x; C.y = e.clientY - dr.y; place(); });
+  bar.addEventListener('pointerup', () => { if (dr) { dr = null; save(); } });
+  const place = () => { const W = innerWidth, H = innerHeight; C.w = clamp(C.w || 300, 240, Math.max(240, W - 8)); C.h = clamp(C.h || 430, 300, Math.max(300, H - 8)); win.style.width = C.w + 'px'; win.style.height = C.h + 'px'; if (C.x == null) { C.x = W - C.w - 20; C.y = H - C.h - 80; } C.x = clamp(C.x, 4, Math.max(4, W - C.w - 4)); C.y = clamp(C.y, 4, Math.max(4, H - C.h - 4)); win.style.left = C.x + 'px'; win.style.top = C.y + 'px'; };
+  new ResizeObserver(() => { if (win.style.display === 'none' || !win.offsetWidth) return; const w2 = win.offsetWidth, h2 = win.offsetHeight; if (Math.abs(w2 - C.w) > 2 || Math.abs(h2 - C.h) > 2) { C.w = w2; C.h = h2; save(); } }).observe(win);
+  addEventListener('resize', () => { if (C.open) place(); });
+  window.toggleCalc = (on) => { C.open = on == null ? !C.open : on; win.style.display = C.open ? 'flex' : 'none'; if (C.open) { place(); inp.focus(); } save(); };
+  drawHist(); win.style.display = 'none'; if (C.open) toggleCalc(true);
+  applyCosmetics();
+}
+
+// ---------- shell additions ----------
+function shell2() {
+  const side = $('.side nav.nav'); if (!side) return;
+  side.querySelectorAll('.gx').forEach(x => x.remove());
+  const prof = h('a', { href: '#profile', 'data-r': 'profile', cls: 'gx' }, h('span', { cls: 'ico' }, '🏅'), 'Profile');
+  const moreHdr = [...side.querySelectorAll('.navgroup')].find(x => x.textContent === 'More');
+  side.insertBefore(prof, moreHdr.nextSibling);
+  if (G().found) { side.append(h('div', { cls: 'navgroup gx' }, 'Easter egg')); [['casino', '🎰', 'Casino'], ['market', '📈', 'Market'], ['shop', '🛍️', 'Shop']].forEach(([r, i, l]) => side.append(h('a', { href: '#' + r, 'data-r': r, cls: 'gx' }, h('span', { cls: 'ico' }, i), l))); }
+  if (!$('#rankchip')) { const c = h('div', { id: 'rankchip' }); $('.side .brand').after(c); }
+  sideChip();
+  const cur = (location.hash.slice(1).split('/')[0]) || 'hub'; document.querySelectorAll('[data-r]').forEach(a => a.classList.toggle('on', a.dataset.r === cur));
+}
+function gameAfterRoute() { if (/^#(profile|hub|more)/.test(location.hash || '#hub')) checkAch(false); drawMeter(); sideChip(); }
+function gameBoot() { G(); shell2(); calcInit(); drawMeter(); applyCosmetics(); }
+
 // ---------------- boot ----------------
 setTheme(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', setTheme);
 shell();
+gameBoot();
 window.addEventListener('hashchange', route);
 route();
-window.__QDA2 = { S: () => S, QUIZZES, LIB, ALLQ, EXAMS, examScore, grade, record, save };
+window.__QDA2 = { G: () => G(), price, calcEval, rankIdx, THRESH, ACH, gameAnswer, betWins, S: () => S, QUIZZES, LIB, ALLQ, EXAMS, examScore, grade, record, save };
 })();
 
 </script></body></html>
