@@ -163,10 +163,71 @@ img.docimg{max-width:100%;height:auto;border:1px solid var(--line,#e5e5e5);borde
 .stock{display:flex;flex-wrap:wrap;gap:14px;align-items:center;border-top:1px solid var(--line);padding:12px 0}
 .shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}.shopit{display:flex;flex-direction:column;gap:6px;margin:0}.shopit.owned{border-color:var(--ok)}.shopit .pv{min-height:52px;display:flex;align-items:center}
 .dotc{display:inline-block;width:30px;height:30px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line)}
-@media (max-width:860px){.meter{left:8px;bottom:70px;min-width:0;padding:4px 10px;font-size:12px;display:flex;align-items:center;gap:8px;border-radius:99px}.meter.hidden{display:none}.meter .m-num{font-size:22px}.m-flame{font-size:18px}.meter .m-lbl,.meter .m-bar,.meter .m-sub{display:none}.meter .m-sub.m-s2{display:block}.calcbtn{bottom:74px;right:10px;width:46px;height:46px}.toasts{bottom:auto;top:12px}.main{padding-bottom:150px}}
-.meter{pointer-events:none}.meter .m-snd{pointer-events:auto}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+/* ===== combo meter: draggable, resizable, styles ===== */
+.meter{transform:scale(var(--ms,1));transform-origin:top left;cursor:grab;touch-action:none;user-select:none}
+.meter.dragging{cursor:grabbing;opacity:.92}
+.meter .m-cfg{margin-left:0;font-size:14px}
+.meter .m-rs{position:absolute;right:2px;bottom:2px;width:14px;height:14px;cursor:nwse-resize;background:linear-gradient(135deg,transparent 50%,var(--mc,var(--line)) 50%);border-radius:0 0 12px 0;opacity:.7}
+.meter .m-menu{position:absolute;bottom:calc(100% + 6px);left:0;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px;min-width:190px;cursor:default;z-index:2}
+.meter .m-menu button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:5px 8px;text-align:left;cursor:pointer;font-size:13px}
+.meter .m-menu button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.meter.ms-compact{display:flex;align-items:center;gap:8px;border-radius:99px;padding:4px 12px;min-width:0}
+.meter.ms-compact .m-top{gap:6px}.meter.ms-compact .m-num{font-size:24px}.meter.ms-compact .m-flame{font-size:18px}
+.meter.ms-compact .m-lbl,.meter.ms-compact .m-bar,.meter.ms-compact .m-sub{display:none}.meter.ms-compact .m-sub.m-s2{display:block}
+.meter.ms-compact .m-rs{border-radius:0 0 99px 0}
+.meter.ms-mini{border-radius:50%;width:64px;height:64px;min-width:0;padding:0;display:grid;place-items:center}
+.meter.ms-mini .m-top{flex-direction:column;gap:0}.meter.ms-mini .m-flame{font-size:16px;line-height:1}.meter.ms-mini .m-num{font-size:22px}
+.meter.ms-mini .m-mult,.meter.ms-mini .m-snd,.meter.ms-mini .m-lbl,.meter.ms-mini .m-bar,.meter.ms-mini .m-sub{display:none}
+.meter.ms-mini .m-cfg{display:block;position:absolute;top:-6px;right:-6px;background:var(--card);border:1px solid var(--line);border-radius:50%;width:22px;height:22px;font-size:11px;line-height:1}
+@media (max-width:860px){.meter{left:8px;bottom:70px}}
+/* ===== QOL ===== */
+.main{zoom:var(--z,1)}
+.iconb{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:8px;min-width:32px;height:30px;cursor:pointer;font-size:15px;line-height:1}
+.iconb:hover{color:var(--text);border-color:var(--accent)}.iconb.on{color:#d97706;border-color:#f59e0b;background:color-mix(in srgb,#f59e0b 12%,var(--card))}
+.qnote{width:100%;margin-top:8px;background:color-mix(in srgb,#f59e0b 8%,var(--card));border-color:#f5c86b}
+.theory{margin-top:10px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));background:color-mix(in srgb,var(--accent) 6%,var(--card));border-radius:12px;padding:10px 14px}
+.theory summary{cursor:pointer;font-weight:700}.theory p{margin:6px 0}
+.pattern{margin-top:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#8b5cf6 10%,var(--card));border:1px solid color-mix(in srgb,#8b5cf6 35%,var(--line));font-size:14px}
+.conf-opt{margin-top:8px;opacity:.85}
+.goal{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.edbanner{display:block;background:linear-gradient(90deg,#fde68a,#fbcfe8);color:#4a2b00;text-decoration:none}
+.planday.today{border:2px solid var(--accent)}.planday.past{opacity:.65}
+.ptask{align-items:center;gap:12px;flex-wrap:wrap}.ptask.done>div{text-decoration:line-through;opacity:.6}
+.ptime{min-width:62px;font-weight:700;font-variant-numeric:tabular-nums}.ptime small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.examday .ed-top{text-align:center;margin-bottom:16px}
+.cheat h3{margin:14px 0 4px}.cheat li{margin-bottom:8px}
+.qtools{display:flex;gap:4px;margin:0 0 10px}.qtools button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:5px 2px;font-size:12px;cursor:pointer}
+.qtools button:hover{border-color:var(--accent)}
+body.focus .side{display:none}body.focus .main{max-width:1100px;margin:0 auto}
+.focusexit{position:fixed;top:12px;left:12px;z-index:60;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer;box-shadow:var(--shadow)}
+body.calc-open .qcard .qtext,body.calc-open .qcard .casebox,body.calc-open .qcard .given,body.calc-open .sp-out{cursor:copy}
+.ctip{font-size:11px;color:var(--muted);padding:0 10px 8px}
+/* side panel */
+.sidepanel{position:fixed;top:0;right:0;bottom:0;width:min(420px,40vw);z-index:45;background:var(--card);border-left:1px solid var(--line);box-shadow:-8px 0 30px rgba(0,0,0,.08);display:flex;flex-direction:column}
+.sidepanel[hidden]{display:none}
+body.panel-open .app{padding-right:min(420px,40vw)}
+.sp-head{display:flex;align-items:center;border-bottom:1px solid var(--line);padding:6px}
+.sp-tabs{display:flex;gap:2px;overflow-x:auto;flex:1}
+.sp-tab{border:0;background:none;color:var(--muted);padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13px;white-space:nowrap;display:flex;gap:4px;align-items:center}
+.sp-tab.on{background:var(--accent-soft,rgba(47,111,235,.12));color:var(--accent);font-weight:700}.sp-tab:disabled{opacity:.45;cursor:not-allowed}
+.sp-x{border:0;background:none;font-size:24px;cursor:pointer;color:var(--text);padding:0 8px}
+.sp-body{flex:1;overflow:auto;padding:12px 14px}
+.sp-body textarea{width:100%}
+.sp-f{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px}.sp-ff{font-size:15px;margin:4px 0;overflow-x:auto}
+.sp-sec{border-bottom:1px solid var(--line);padding:8px 0}.sp-sec.hit{background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:8px;padding:8px}.sp-sec h4{margin:0 0 4px}
+.sp-out img.docimg{max-width:100%}
+@media (max-width:1100px){.sp-l{display:none}}
+@media (max-width:860px){.sidepanel{top:auto;left:0;width:auto;height:58vh;border-left:0;border-top:1px solid var(--line);border-radius:16px 16px 0 0;bottom:60px;box-shadow:0 -10px 30px rgba(0,0,0,.15)}body.panel-open .app{padding-right:0}body.panel-open .main{padding-bottom:62vh}.sp-l{display:inline}}
+/* narrow windows (half-screen) */
+@media (min-width:861px) and (max-width:1100px){.side{width:220px;flex-basis:220px}.main{padding:22px 20px 100px}.grid.g6{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+.main table{max-width:100%}.qtext,.casebox{overflow-x:auto}
+@media print{.noprint,.meter,.calcbtn,.calc,.sidepanel,.toasts,.gpop,.qtools,#rankchip,.focusexit{display:none!important}.cheat{font-size:12px}body.panel-open .app{padding-right:0}}
+.meter .m-menu.down{bottom:auto;top:calc(100% + 6px)}.meter .m-menu.right{left:auto;right:0}
+@media (max-width:860px){.calcbtn{bottom:78px;right:10px;width:46px;height:46px}.toasts{bottom:auto;top:12px}.main{padding-bottom:150px}}
+.meter.ms-mini .m-rs{display:none}
 </style></head><body>
 <noscript>This portal needs JavaScript.</noscript>
 <script>
@@ -419,6 +480,7 @@ const LESSONS = {
 };
 
 const CHANGELOG = [
+  ['13 Dec 2026', 'New: Study plan until exam (Mon 14 to Fri 18 Dec), a theory explanation on every answer, no more Sure/Unsure/Guess clicking, Review now, daily goal ring + study streak, side panel (S) with formulas, summary, Teach me, notes and pinned SPSS output, formula pop-over (/), click a number to send it to the calculator, bookmarks + notes, Try a similar question, repeat-mistake patterns, cheat sheet to print, exam-day mode, text size and focus mode, and a combo meter you can drag, resize and restyle.'],
   ['12 Dec 2026', 'Game layer: earn XP for every answer, climb 8 ranks (Plastic → Enlightened), build combos with multipliers, unlock 25 achievements, and check your new Profile tab. Also new: a scientific calculator (🧮 button or Alt+C). Rumour has it there is a hidden surprise on your Profile…'],
   ['10 Dec 2026 (update)', 'Added: all 50 Canvas e-learning quizzes (213 questions, official answers) as interactive practice in Course quizzes; real SPSS output images in the practice midterm, practice final and part II exams; a Library tab with every readable Canvas file and page (lectures, knowledge-clip slides, PC lab answer keys 1-5, lab presentations, exercises + answers, old exams V1-V4 + outputs, practice exams part I/PCA, midterm prep session, course manual) and all StudentWiki documents (summaries, lectures, clips, labs, open questions, 6 mock exams, 4 practice-question sets). Search now covers the Library and quizzes.'],
   ['10 Dec 2026', 'Portal built from Canvas (all topics 1-6, lecture slides A/B, open-book keys, practice exams, old exam V1). New: Teach me mode on every question (button, T key, after a wrong answer), tracked in Progress as "learned via Teach me".']
@@ -537,11 +599,19 @@ function qView(q, opt = {}) {
   root.append(h('div', { cls: 'row', style: 'margin-bottom:4px' },
     h('span', { cls: 'chip t', style: `background:${t.color}` }, 'T' + q.t + ' ' + t.short),
     h('span', { cls: 'chip' }, typeName[q.type]), q.pts != null ? h('span', { cls: 'chip' }, (q.pts || 1) + ' pt' + ((q.pts || 1) === 1 ? '' : 's')) : h('span', { cls: 'chip' }, diffName[q.d] || ''),
-    h('span', { cls: 'chip', title: 'Source' }, '📚 ', q.src || ''), q.n ? h('span', { cls: 'chip' }, 'Q ' + q.n) : null));
+    h('span', { cls: 'chip', title: 'Source' }, '📚 ', q.src || ''), q.n ? h('span', { cls: 'chip' }, 'Q ' + q.n) : null,
+    h('span', { style: 'flex:1' }),
+    h('button', { cls: 'iconb', type: 'button', title: 'Side panel: formulas, summary, Teach me, notes (S)', 'aria-label': 'Open side panel', onclick: () => togglePanel() }, '◧'),
+    hasOutput(q) ? h('button', { cls: 'iconb', type: 'button', title: 'Pin the output to the side panel', 'aria-label': 'Pin output', onclick: () => pinOutput(q) }, '📌') : null,
+    h('button', { cls: 'iconb' + (S.notes && S.notes[q.id] ? ' on' : ''), type: 'button', title: 'Note for this question', 'aria-label': 'Note', onclick: () => toggleNote() }, '📝'),
+    h('button', { cls: 'iconb bmk' + (S.bm && S.bm[q.id] ? ' on' : ''), type: 'button', title: 'Bookmark (comes back in Review now)', 'aria-label': 'Bookmark', 'aria-pressed': !!(S.bm && S.bm[q.id]), onclick: e => { UI(); if (S.bm[q.id]) delete S.bm[q.id]; else S.bm[q.id] = Date.now(); save(); e.currentTarget.classList.toggle('on', !!S.bm[q.id]); e.currentTarget.textContent = S.bm[q.id] ? '★' : '☆'; e.currentTarget.setAttribute('aria-pressed', !!S.bm[q.id]); toast(S.bm[q.id] ? '★ Bookmarked' : 'Bookmark removed'); } }, S.bm && S.bm[q.id] ? '★' : '☆')));
+  const noteBox = h('div');
+  function toggleNote(force) { UI(); if (noteBox.firstChild && !force) { noteBox.innerHTML = ''; return; } noteBox.innerHTML = ''; noteBox.append(h('textarea', { cls: 'qnote', rows: 2, placeholder: 'Your note for this question (e.g. ask the TA, trick: df = N − k)', 'aria-label': 'Note for this question', oninput: e => { if (e.target.value.trim()) S.notes[q.id] = e.target.value; else delete S.notes[q.id]; save(); } }, S.notes[q.id] || '')); }
+  if (S.notes && S.notes[q.id]) toggleNote(true);
   if (q.case) root.append(h('div', { cls: 'casebox', html: q.case }));
   if (q.given) root.append(h('div', { cls: 'given', html: (/docimg/.test(q.q + (q.case || '')) ? '<b>Key numbers</b> (from the official answer model, as a check on your reading of the output): ' : '<b>Numbers from the output</b> (taken from the answer model, because the output is an image): ') + q.given }));
   if (q.unofficial) root.append(h('div', { cls: 'trap small', html: '⚠ No official answer key for this item: the answer shown is Claude\'s own, worked out from the question.' }));
-  root.append(h('div', { cls: 'qtext', html: q.q }));
+  root.append(h('div', { cls: 'qtext', html: q.q }), noteBox);
   const area = h('div'); root.append(area);
   const hintBox = h('div'); const fb = h('div'); const actions = h('div', { cls: 'row', style: 'margin-top:10px' });
   // inputs
@@ -566,13 +636,7 @@ function qView(q, opt = {}) {
   function pick(i) { if (st.done) return; if (q.type === 'mc') st.sel = i; else st.multi[i] = !st.multi[i]; paintSel(); persist(); }
   function persist() { if (opt.onChange) opt.onChange({ sel: st.sel, multi: st.multi.slice(), val: st.val, vals: st.vals.slice(), self: st.self }); }
   paintSel();
-  // confidence (practice only)
-  let confSeg = null;
-  if (mode === 'practice' && q.type !== 'open') {
-    confSeg = h('div', { cls: 'row', style: 'margin-top:10px' }, h('span', { cls: 'small muted' }, 'Before you answer, how confident are you?'),
-      h('div', { cls: 'seg', role: 'group' }, ['Sure', 'Unsure', 'Guess'].map(c => h('button', { type: 'button', 'data-c': c, onclick: e => { st.conf = c; confSeg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.c === c)); } }, c))));
-    root.append(confSeg);
-  }
+  const confSeg = null; // confidence is optional now (asked after answering)
   root.append(hintBox, actions, fb);
   const hints = q.h || [];
   const L = LESSONS[q.c];
@@ -589,7 +653,6 @@ function qView(q, opt = {}) {
   function submit(force) {
     if (st.done && mode !== 'exam') { if (bNext) opt.onNext(); return; }
     if (mode === 'exam') { persist(); toast('Answer saved'); return; }
-    if (q.type !== 'open' && !st.conf && !force) { confSeg.classList.add('trap'); toast('Choose Sure / Unsure / Guess first'); return; }
     if (q.type === 'mc' && st.sel == null) { toast('Pick an option (A-D)'); return; }
     st.done = true;
     showFeedback();
@@ -604,6 +667,7 @@ function qView(q, opt = {}) {
         const marks = h('div', { cls: 'row' }, h('span', { cls: 'small muted' }, 'Mark yourself:'), [['Correct', 1], ['Partly', 0.5], ['Wrong', 0]].map(([l, v]) => h('button', { cls: 'btn sm', type: 'button', onclick: () => { st.self = v; record(q, v, null); if (mode === 'practice') gameAnswer(q, v); marks.replaceWith(h('div', { cls: 'small muted' }, 'Saved as ' + l + '.')); if (v < 1 && L) fb.append(h('button', { cls: 'btn sm', onclick: () => openTeach(q, true) }, '🎓 Teach me this')); if (opt.onAnswered) opt.onAnswered(v); } }, l)));
         fb.append(marks);
       }
+      const tbo = theoryBox(q, null, st, false); if (tbo) fb.append(tbo);
     } else {
       const sc = grade(q, answerObj());
       const ok = sc === 1;
@@ -620,14 +684,14 @@ function qView(q, opt = {}) {
       if (q.keys) box.append(h('div', { cls: 'small' }, 'Casio fx-82MS: ', h('span', { html: K(q.keys) })));
       if (q.expl) box.append(h('p', { html: q.expl, style: 'margin:6px 0' }));
       fb.append(box);
-      if (!ok && L) fb.append(h('button', { cls: 'btn sm', type: 'button', onclick: () => openTeach(q, true) }, '🎓 Teach me this'));
+      qolAfter(q, fb, sc, st, mode, opt);
       if (opt.onAnswered) opt.onAnswered(sc);
     }
     if (q.trap) fb.append(h('div', { cls: 'trap' }, h('b', {}, 'Common trap: '), q.trap));
     if (q.r) { const f = findSection(q.r); if (f) fb.append(h('div', { cls: 'small' }, h('a', { href: `#summary/${f.t}/${q.r}` }, 'Review this → ', f.s.h))); }
     if (bSubmit) { if (bNext) { bSubmit.remove(); bNext.classList.add('pri'); bNext.textContent = 'Next (Enter / N) →'; } else bSubmit.textContent = 'Done'; }
   }
-  if (mode === 'review') { st.done = true; if (q.type === 'mc' || q.type === 'multi') { optBtns.forEach((b, i) => { const right = q.type === 'mc' ? i === q.a : !!q.o[i][2]; if (right) b.classList.add('good'); else if ((q.type === 'mc' && st.sel === i) || (q.type === 'multi' && st.multi[i])) b.classList.add('badc'); const tx = b.querySelector('.tx'); if (q.o[i][1]) tx.append(h('span', { cls: 'why' }, (right ? '✓ ' : '✗ ') + q.o[i][1])); }); } }
+  if (mode === 'review') { st.done = true; if (q.type === 'mc' || q.type === 'multi') { optBtns.forEach((b, i) => { const right = q.type === 'mc' ? i === q.a : !!q.o[i][2]; if (right) b.classList.add('good'); else if ((q.type === 'mc' && st.sel === i) || (q.type === 'multi' && st.multi[i])) b.classList.add('badc'); const tx = b.querySelector('.tx'); if (q.o[i][1]) tx.append(h('span', { cls: 'why' }, (right ? '✓ ' : '✗ ') + q.o[i][1])); }); } const tbr = theoryBox(q, null, st, false); if (tbr) fb.append(tbr); }
   const api = {
     q, root, pick: i => { if (q.o && i < q.o.length) pick(i); }, submit: () => submit(), next: () => opt.onNext && opt.onNext(), hint: () => mode !== 'exam' && showHint(), teach: () => L && openTeach(q, st.done), flag: () => opt.onFlag && opt.onFlag(),
     answer: answerObj, showFeedback, setConf: c => { st.conf = c; }
@@ -638,7 +702,7 @@ function qView(q, opt = {}) {
 
 // ---------------- layout ----------------
 const NAV = [
-  ['Learn', [['hub', '🏠', 'Hub'], ['summary', '📖', 'Summary'], ['formulas', '∑', 'Formulas'], ['theory', '🧩', 'Theory'], ['glossary', '🔤', 'Glossary'], ['focus', '🎯', 'Focus topics'], ['library', '📚', 'Library (all material)']]],
+  ['Learn', [['hub', '🏠', 'Hub'], ['plan', '🗓️', 'Study plan until exam'], ['summary', '📖', 'Summary'], ['formulas', '∑', 'Formulas'], ['theory', '🧩', 'Theory'], ['glossary', '🔤', 'Glossary'], ['focus', '🎯', 'Focus topics'], ['library', '📚', 'Library (all material)']]],
   ['Practise', [['practice', '✏️', 'Practice'], ['exams', '📝', 'Exams'], ['homework', '📂', 'Homework'], ['platform', '🧪', 'Platform practice'], ['quizzes', '❓', 'Course quizzes'], ['progress', '📈', 'Progress']]]
 ];
 function shell() {
@@ -666,6 +730,7 @@ function route() {
   if (!['search', 'settings'].includes(name)) { S.last = raw; save(); }
   if (!parts[2] || name !== 'summary') window.scrollTo(0, 0);
   gameAfterRoute();
+  drawPanel();
 }
 
 // ---------------- pages ----------------
@@ -679,17 +744,14 @@ ROUTES.hub = (m) => {
   m.append(h('div', { cls: 'grid g2' },
     h('div', { cls: 'card' }, h('div', { cls: 'small muted' }, 'Final exam'), h('div', { style: 'font-size:22px;font-weight:700' }, new Date(COURSE.exam.date).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), ', 12:00-14:00'), h('div', {}, COURSE.exam.where), h('div', { cls: 'timer', id: 'cd', style: 'margin-top:8px;color:var(--accent)' }, countdown()), h('p', { cls: 'small', style: 'margin:8px 0 0' }, COURSE.exam.format), h('p', { cls: 'small muted', style: 'margin:6px 0 0' }, 'Aids: ' + COURSE.exam.aids), h('p', { cls: 'small muted', style: 'margin:6px 0 0' }, COURSE.qa)),
     h('div', { cls: 'card' }, h('div', { cls: 'small muted' }, 'Quick start'), h('div', { cls: 'row', style: 'margin:8px 0' },
-      h('a', { cls: 'btn pri', href: S.last && S.last !== '#hub' ? S.last : '#practice' }, '▶ Continue where I left off'),
-      h('a', { cls: 'btn', href: '#practice/mistakes' }, `🔁 Review mistakes (${due} due)`),
+      h('a', { cls: 'btn pri', href: continueInfo()[1], title: continueInfo()[0] }, '▶ Continue where I left off'),
+      h('button', { cls: 'btn', type: 'button', onclick: () => { const ids = reviewIds(); if (!ids.length) return toast('Nothing to review yet: answer some questions first'); startSession(ids, 'Review now'); } }, `🎯 Review now (${reviewIds().length})`),
       h('a', { cls: 'btn', href: '#practice/drill' }, '🎲 Mixed drill (10)')),
+      h('div', { cls: 'small muted' }, '▶ ', continueInfo()[0]),
       h('div', { cls: 'grid g6', style: 'margin-top:12px;grid-template-columns:repeat(6,minmax(0,1fr))' }, TOPICS.map(t => { const s = topicStats(t.id); return h('a', { href: '#summary/' + t.id, style: 'color:inherit' }, ring(s.pct * s.cover, 'T' + t.id + ' ' + t.short, t.color)); })),
       h('p', { cls: 'small muted', style: 'margin:8px 0 0' }, 'Ring = % of a topic\'s practice questions you answered correctly (last attempt).'))));
-  // study plan
-  const plan = studyPlan();
-  const pc = h('div', { cls: 'card plan' }, h('h2', { style: 'margin-top:0' }, 'Study plan until the exam'));
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  plan.forEach(d => { const dd = new Date(d.date); if (dd < today) return; pc.append(h('div', { cls: 'day' }, h('div', { cls: 'd' }, dd.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }), +dd === +today ? h('div', { cls: 'chip', style: 'background:var(--accent);color:#fff' }, 'today') : null), h('div', {}, d.tasks.map((t, i) => { const k = d.date + '#' + i; return h('label', {}, h('input', { type: 'checkbox', checked: !!S.plan[k], onchange: e => { S.plan[k] = e.target.checked; save(); } }), h('span', { html: t })); })))); });
-  m.append(pc);
+  { const n = new Date(); const ed = (ymd(n) === '2026-12-18' && n.getHours() < 14) || (ymd(n) === '2026-12-17' && n.getHours() >= 18); if (ed) m.insertBefore(h('a', { cls: 'card edbanner', href: '#examday' }, h('b', {}, '🌅 Exam-day mode'), ' · your checklist, top traps and a calm warm-up →'), m.children[2] || null); }
+  m.append(h('div', { cls: 'grid g2' }, goalCard(), planTodayCard() || h('div')));
   // warnings + changelog
   m.append(h('div', { cls: 'card' }, h('h2', { style: 'margin-top:0' }, '⚠ Missing or unreadable material'), h('ul', {}, MISSING.map(x => h('li', { html: x })))));
   m.append(h('div', { cls: 'card' }, h('h2', { style: 'margin-top:0' }, 'What\'s new'), h('ul', {}, CHANGELOG.map(c => h('li', {}, h('b', {}, c[0]), ' — ', c[1])))));
@@ -911,6 +973,7 @@ ROUTES.library = (m, p) => {
 };
 ROUTES.progress = (m) => {
   m.append(h('h1', {}, 'Progress'));
+  m.append(patternsCard());
   const rows = TOPICS.map(t => ({ t, ...topicStats(t.id) }));
   const totalDone = rows.reduce((a, r) => a + r.done, 0);
   m.append(h('div', { cls: 'grid g6', style: 'grid-template-columns:repeat(6,minmax(0,1fr))' }, rows.map(r => h('div', { cls: 'card', style: 'padding:12px' }, ring(r.pct, `T${r.t.id} ${r.t.short}`, r.t.color), h('div', { cls: 'small muted', style: 'text-align:center' }, `${r.done}/${r.total} done`)))));
@@ -948,6 +1011,11 @@ ROUTES.more = (m) => { m.append(h('h1', {}, 'More'), hubRankCard(), h('div', { c
 ROUTES.settings = (m) => {
   m.append(h('h1', {}, 'Settings'));
   m.append(h('div', { cls: 'card' }, h('h3', { style: 'margin-top:0' }, 'Appearance'), h('div', { cls: 'seg' }, [['light', 'Light'], ['dark', 'Dark'], [null, 'System']].map(([v, l]) => h('button', { cls: S.theme === v ? 'on' : '', onclick: () => { S.theme = v; save(); setTheme(); route(); } }, l)))));
+  { const u = UI(); m.append(h('div', { cls: 'card' }, h('h3', { style: 'margin-top:0' }, 'Reading and layout'),
+    h('div', { cls: 'row' }, h('span', { cls: 'small muted', style: 'min-width:90px' }, 'Text size'), h('div', { cls: 'seg' }, [[0.9, 'S'], [1, 'M'], [1.12, 'L'], [1.25, 'XL']].map(([v, l]) => h('button', { cls: u.zoom === v ? 'on' : '', onclick: () => { u.zoom = v; save(); applyUI(); route(); } }, l)))),
+    h('div', { cls: 'row', style: 'margin-top:8px' }, h('span', { cls: 'small muted', style: 'min-width:90px' }, 'Focus mode'), h('button', { cls: 'btn sm', onclick: () => { u.focus = !u.focus; save(); applyUI(); } }, u.focus ? 'On: hide the menu' : 'Off'), h('span', { cls: 'small muted' }, 'Hides the sidebar for distraction-free practice.')),
+    h('div', { cls: 'row', style: 'margin-top:8px' }, h('span', { cls: 'small muted', style: 'min-width:90px' }, 'Combo meter'), h('div', { cls: 'seg' }, [['full', 'Card'], ['compact', 'Pill'], ['mini', 'Badge'], ['hidden', 'Hidden']].map(([v, l]) => h('button', { cls: meterStyle() === v ? 'on' : '', onclick: () => { u.meter.style = v; save(); drawMeter(); route(); } }, l))), h('button', { cls: 'btn sm', onclick: () => { u.meter = { x: null, y: null, scale: 1, style: null }; save(); drawMeter(); route(); toast('Combo meter reset'); } }, 'Reset position + size')),
+    h('div', { cls: 'row', style: 'margin-top:8px' }, h('span', { cls: 'small muted', style: 'min-width:90px' }, 'Side panel'), h('button', { cls: 'btn sm', onclick: () => togglePanel() }, 'Open / close (S)'), h('span', { cls: 'small muted' }, 'Formulas, summary, Teach me, notes and pinned output next to any question. Key / opens the formulas.')))); }
   m.append(h('div', { cls: 'card' }, h('h3', { style: 'margin-top:0' }, 'Your progress (stored only in this browser, key "qda2_state")'), h('div', { cls: 'row' },
     h('button', { cls: 'btn', onclick: () => { const blob = new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' }); const a = h('a', { href: URL.createObjectURL(blob), download: 'qda2-progress.json' }); document.body.append(a); a.click(); a.remove(); } }, '⬇ Export'),
     h('label', { cls: 'btn' }, '⬆ Import', h('input', { type: 'file', accept: '.json,application/json', style: 'display:none', onchange: e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { try { const d = JSON.parse(t); if (!d || typeof d !== 'object' || !d.q) throw 0; S = Object.assign(blank(), d); save(); toast('Imported'); shell2(); applyCosmetics(); route(); } catch (err) { toast('Not a valid progress file'); } }); } })),
@@ -966,6 +1034,8 @@ document.addEventListener('keydown', e => {
   const typing = tag === 'input' || tag === 'textarea' || tag === 'select';
   if (e.key === 'Escape') { closeModal(); return; }
   if (typing) { if (e.key === 'Enter' && CUR && tag === 'input' && e.target.type !== 'search') { e.preventDefault(); CUR.submit(); } return; }
+  if (e.key === '/' && CUR) { e.preventDefault(); openPanel('formulas'); setTimeout(() => { const i = $('#spf'); if (i) i.focus(); }, 30); return; }
+  if ((e.key === 's' || e.key === 'S') && !modalOpen) { e.preventDefault(); togglePanel(); return; }
   if (e.key === '/') { e.preventDefault(); location.hash = '#search'; setTimeout(() => { const i = $('#main input[type=search]'); if (i) i.focus(); }, 30); return; }
   if (!CUR || modalOpen) return;
   const k = e.key.toLowerCase();
@@ -976,6 +1046,286 @@ document.addEventListener('keydown', e => {
   else if (k === 't') CUR.teach();
   else if (k === 'f') CUR.flag();
 });
+
+// =====================================================================
+// QUALITY-OF-LIFE LAYER: side panel, review now, goal ring, cheat sheet,
+// exam-day mode, bookmarks + notes, similar questions, mistake patterns,
+// theory explanations, click-a-number → calculator, text size, focus mode,
+// study plan until exam. Everything is stored in S (key "qda2_state").
+// =====================================================================
+function UI() {
+  const u = S.ui || (S.ui = {});
+  if (u.goal == null) u.goal = 40;
+  if (u.zoom == null) u.zoom = 1;
+  if (!u.panel) u.panel = { open: false, tab: 'formulas' };
+  if (!u.meter) u.meter = { x: null, y: null, scale: 1, style: null };
+  if (!S.bm) S.bm = {}; if (!S.notes) S.notes = {}; if (!S.tnotes) S.tnotes = {}; if (!S.plan2) S.plan2 = {};
+  return u;
+}
+const ymd = d => { d = new Date(d); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const stripH = s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+function applyUI() {
+  const u = UI(); const d = document.documentElement;
+  d.style.setProperty('--z', u.zoom);
+  document.body.classList.toggle('focus', !!u.focus);
+  let ex = $('#focusExit');
+  if (u.focus && !ex) { ex = h('button', { id: 'focusExit', cls: 'focusexit', type: 'button', onclick: () => { u.focus = false; save(); applyUI(); } }, '⤡ Exit focus'); document.body.append(ex); }
+  if (!u.focus && ex) ex.remove();
+}
+
+// ---------- theory explanation on every answer ----------
+const why = w => String(w || '').replace(/^\s*(correct|incorrect|wrong|right|true|false)\s*[:.!—-]\s*/i, '');
+function theoryBox(q, sc, st, open) {
+  const L = LESSONS[q.c]; const f = q.r ? findSection(q.r) : null;
+  if (!L && !f) return null;
+  const box = h('details', { cls: 'theory', open: open !== false });
+  box.append(h('summary', {}, '📘 The theory behind this', L ? ' — ' + stripH(L.title) : ''));
+  if (L) box.append(h('p', { html: L.idea }));
+  if (f && f.s.key) box.append(h('p', { cls: 'small', html: '<b>Key rule:</b> ' + f.s.key }));
+  // why right / why your answer was wrong
+  if (q.type === 'mc' && st && st.sel != null) {
+    const c = q.o[q.a], y = q.o[st.sel];
+    if (st.sel === q.a) box.append(h('p', { cls: 'small', html: '<b>Why your answer is right:</b> ' + (why(c[1]) || 'it applies the rule above to this situation.') }));
+    else box.append(h('p', { cls: 'small', html: `<b>You chose:</b> ${y[0]}${y[1] ? '<br><span class="muted">→ why not: ' + why(y[1]) + '</span>' : ''}<br><b>Correct:</b> ${c[0]}${c[1] ? '<br><span class="muted">→ why: ' + why(c[1]) + '</span>' : ''}` }));
+  } else if (q.type === 'multi' && st) {
+    const right = q.o.filter(o => o[2]).map(o => o[0]);
+    box.append(h('p', { cls: 'small', html: '<b>Correct options:</b> ' + right.join(' · ') }));
+  } else if (q.type === 'num' && sc != null && sc < 1) {
+    box.append(h('p', { cls: 'small', html: `<b>Correct answer:</b> ${q.ans}. Follow the rule above${q.steps ? ' and the numbered steps' : ''}; check which numbers from the question go into the formula.` }));
+  }
+  if (f && f.s.trap) box.append(h('p', { cls: 'small', html: '<b>Watch out:</b> ' + f.s.trap }));
+  if (L) box.append(h('button', { cls: 'btn sm', type: 'button', onclick: () => openTeach(q, true) }, '🎓 Full lesson (Teach me)'));
+  return box;
+}
+function setConfAfter(q, c) { const r = S.q[q.id]; if (r && r.hist && r.hist.length) { r.hist[r.hist.length - 1].c = c; r.conf = c; save(); } }
+function wrongCountConcept(c) { let n = 0, now = 0; Object.entries(S.q).forEach(([id, r]) => { const q = ALLQ[id]; if (!q || q.c !== c) return; (r.hist || []).forEach(x => { if (x.s < 1) n++; }); if (r.last != null && r.last < 1) now++; }); return [n, now]; }
+function similarIds(q) {
+  const pool = Object.values(ALLQ).filter(x => x.c === q.c && x.id !== q.id && x.type !== 'open' && !x.nokey);
+  const score = x => { const r = S.q[x.id]; return !r || r.last == null ? 0 : r.last < 1 ? 1 : 2; };
+  return pool.sort((a, b) => score(a) - score(b) || Math.random() - 0.5).map(x => x.id);
+}
+// called at the end of qView's feedback (practice mode)
+function qolAfter(q, fb, sc, st, mode, opt) {
+  const tb = theoryBox(q, sc, st, true); if (tb) fb.append(tb);
+  if (mode !== 'practice') return;
+  // optional confidence (never required)
+  if (q.type !== 'open') {
+    const row = h('div', { cls: 'row small conf-opt' }, h('span', { cls: 'muted' }, 'Optional: how sure were you?'),
+      ['Sure', 'Unsure', 'Guess'].map(c => h('button', { cls: 'btn sm ghost', type: 'button', onclick: () => { setConfAfter(q, c); row.replaceWith(h('div', { cls: 'small muted' }, `Noted: ${c}. See Progress → Confidence.`)); } }, c)));
+    fb.append(row);
+  }
+  if (sc != null && sc < 1) {
+    const [n, now] = wrongCountConcept(q.c); const L = LESSONS[q.c];
+    if (n >= 2 && L) fb.append(h('div', { cls: 'pattern' }, h('b', {}, '🔎 Pattern: '), `you've missed ${n} answers on "${stripH(L.title)}"${now > 1 ? ` (${now} questions still wrong)` : ''}. Spend 5 minutes on the lesson, then try a similar one.`));
+    const sim = similarIds(q);
+    if (sim.length) fb.append(h('button', { cls: 'btn sm', type: 'button', onclick: () => {
+      if (S.sess && location.hash === '#practice/run') { S.sess.ids.splice(S.sess.i + 1, 0, sim[0]); save(); if (opt.onNext) opt.onNext(); }
+      else startSession([sim[0]], 'Similar question');
+    } }, '🔁 Try a similar question now'));
+  }
+}
+function hasOutput(q) { return !!(q.case || /docimg|<table/i.test(q.q || '')); }
+function outputHTML(q) {
+  const div = document.createElement('div'); div.innerHTML = q.q || '';
+  const keep = [...div.querySelectorAll('img.docimg, table, .figs, .outbox')].filter(el => !el.parentElement.closest('.figs, .outbox, table'));
+  return (q.case ? `<div class="casebox">${q.case}</div>` : '') + keep.map(el => el.outerHTML).join('');
+}
+
+// ---------- side panel ----------
+let panelEl = null, pinned = null;
+const examLocked = () => /^#exams\/[^/]+\/exam/.test(location.hash) && S.run && !S.run.done;
+function openPanel(tab) { const P = UI().panel; P.open = true; if (tab) P.tab = tab; save(); drawPanel(); }
+function closePanel() { UI().panel.open = false; save(); drawPanel(); }
+function togglePanel() { UI().panel.open ? closePanel() : openPanel(); }
+function pinOutput(q) { pinned = { id: q.id, html: outputHTML(q), title: q.src || '' }; openPanel('output'); }
+function lessonNode(L) {
+  const ex = (E, n, title) => h('div', { cls: 'step' }, h('div', { cls: 'n' }, n), h('div', {}, h('b', {}, title, ' — ', E.h), E.made ? h('span', { cls: 'made' }, 'Example (made up)') : null, h('ol', { cls: 'steps' }, E.steps.map(s => h('li', { html: s }))), E.keys ? h('div', { cls: 'small' }, 'Casio fx-82MS: ', h('span', { html: K(E.keys) })) : null));
+  return h('div', {}, h('h3', { style: 'margin:4px 0 8px' }, L.title), h('div', { cls: 'step' }, h('div', { cls: 'n' }, '1'), h('div', {}, h('b', {}, 'The idea in plain words'), h('p', { html: L.idea, style: 'margin:4px 0' }))), ex(L.ex1, '2', 'Worked example'), ex(L.ex2, '3', 'Harder / spot the trap'));
+}
+function drawPanel() {
+  if (!panelEl || !document.body.contains(panelEl)) { panelEl = h('aside', { cls: 'sidepanel', 'aria-label': 'Side panel' }); document.body.append(panelEl); }
+  const P = UI().panel; document.body.classList.toggle('panel-open', !!P.open); panelEl.hidden = !P.open;
+  if (!P.open) return;
+  const locked = examLocked(); const q = CUR && CUR.q;
+  const TABS = [['formulas', '∑', 'Formulas'], ['summary', '📖', 'Summary'], ['teach', '🎓', 'Teach me'], ['notes', '📝', 'Notes'], ['output', '📌', 'Output'], ['calc', '🧮', 'Calc']];
+  const ok = t => !locked || ['formulas', 'calc', 'output'].includes(t);
+  if (!ok(P.tab)) P.tab = 'formulas';
+  panelEl.innerHTML = '';
+  panelEl.append(h('div', { cls: 'sp-head' }, h('div', { cls: 'sp-tabs', role: 'tablist' }, TABS.map(([k, i, l]) => h('button', { type: 'button', role: 'tab', 'aria-selected': P.tab === k, cls: 'sp-tab' + (P.tab === k ? ' on' : ''), disabled: !ok(k), title: ok(k) ? l : 'Locked during the exam (like the real exam)', onclick: () => { P.tab = k; save(); drawPanel(); } }, h('span', { 'aria-hidden': 'true' }, ok(k) ? i : '🔒'), h('span', { cls: 'sp-l' }, l)))),
+    h('button', { cls: 'sp-x', type: 'button', 'aria-label': 'Close panel (S)', title: 'Close (S)', onclick: closePanel }, '×')));
+  const body = h('div', { cls: 'sp-body' }); panelEl.append(body);
+  if (locked) body.append(h('div', { cls: 'small muted', style: 'margin-bottom:8px' }, '🔒 Exam mode: only the formula sheet, calculator and the question\'s own output, like in Ans.'));
+  const t = q ? q.t : (+((location.hash.match(/^#summary\/(\d)/) || [])[1]) || 1);
+  if (P.tab === 'formulas') {
+    const inp = h('input', { type: 'search', id: 'spf', placeholder: 'Filter formulas…', style: 'width:100%;margin-bottom:8px', 'aria-label': 'Filter formulas' });
+    const list = h('div');
+    const draw = () => { list.innerHTML = ''; const f = inp.value.toLowerCase(); FORMULAS.filter(x => !f || stripH(x.name + x.f + x.use + x.sym).toLowerCase().includes(f)).sort((a, b) => (q ? (a.t === q.t ? -1 : 0) - (b.t === q.t ? -1 : 0) : 0) || a.t - b.t).forEach(x => list.append(h('div', { cls: 'sp-f' }, h('div', { cls: 'row', style: 'justify-content:space-between' }, h('b', {}, x.name), h('span', { cls: 'chip', style: `background:${TOP[x.t].color};color:#fff` }, 'T' + x.t)), h('div', { cls: 'sp-ff', html: x.f }), x.sym ? h('div', { cls: 'small muted', html: x.sym }) : null, h('div', { cls: 'small' }, x.sheet ? '📄 On the Ans formula sheet' : '🧠 Learn by heart')))); };
+    inp.oninput = draw; draw(); body.append(inp, list);
+  } else if (P.tab === 'summary') {
+    const sel = h('select', { 'aria-label': 'Topic', onchange: e => { drawSum(+e.target.value); } }, TOPICS.map(x => h('option', { value: x.id, selected: x.id === t }, `T${x.id} ${x.short}`)));
+    const box = h('div'); body.append(sel, box);
+    const drawSum = tt => { box.innerHTML = ''; SUMMARY[tt].forEach(s => box.append(h('div', { cls: 'sp-sec' + (q && q.r === s.id ? ' hit' : ''), id: 'sp-' + s.id }, h('h4', {}, s.h), h('div', { cls: 'small', html: s.body }), s.key ? h('div', { cls: 'key small', html: '<b>Key:</b> ' + s.key }) : null, s.trap ? h('div', { cls: 'trap small', html: '<b>Exam trap:</b> ' + s.trap }) : null))); const hit = q && $('#sp-' + q.r); if (hit) setTimeout(() => hit.scrollIntoView({ block: 'start' }), 30); };
+    drawSum(t);
+  } else if (P.tab === 'teach') {
+    const L = q && LESSONS[q.c];
+    body.append(L ? lessonNode(L) : h('p', { cls: 'muted' }, 'Open a question to see its lesson here, next to the question.'));
+  } else if (P.tab === 'notes') {
+    if (q) body.append(h('label', { cls: 'small' }, h('b', {}, 'Note for this question'), h('textarea', { 'aria-label': 'Note for this question', placeholder: 'e.g. ask the TA / trick: df = N − k', oninput: e => { if (e.target.value.trim()) S.notes[q.id] = e.target.value; else delete S.notes[q.id]; save(); } }, S.notes[q.id] || '')));
+    body.append(h('label', { cls: 'small', style: 'display:block;margin-top:10px' }, h('b', {}, `My notes for Topic ${t}: ${TOP[t].short}`), h('textarea', { rows: 10, 'aria-label': 'Topic notes', placeholder: 'Your own summary, tricks, things to remember…', oninput: e => { S.tnotes[t] = e.target.value; save(); } }, S.tnotes[t] || '')));
+  } else if (P.tab === 'output') {
+    if (q && hasOutput(q) && (!pinned || pinned.id !== q.id)) body.append(h('button', { cls: 'btn sm pri', type: 'button', style: 'margin-bottom:8px', onclick: () => pinOutput(q) }, '📌 Pin this question\'s output'));
+    if (pinned) body.append(h('div', { cls: 'small muted' }, 'Pinned: ' + pinned.title), h('div', { cls: 'sp-out docview', html: pinned.html }));
+    else body.append(h('p', { cls: 'muted small' }, 'On a question with SPSS output, tap 📌 Pin output: the table stays here while you scroll through the sub-questions.'));
+  } else if (P.tab === 'calc') {
+    body.append(h('p', { cls: 'small' }, 'The calculator floats over the page so it never hides the question. Tip: while it is open, click any number in the question text to type it in.'), h('button', { cls: 'btn pri', type: 'button', onclick: () => toggleCalc(true) }, '🧮 Open calculator (Alt+C)'));
+  }
+}
+
+// ---------- click a number in a question → calculator ----------
+document.addEventListener('click', e => {
+  if (!S.calc || !S.calc.open || !window.calcInsert) return;
+  const zone = e.target.closest && e.target.closest('.qcard .qtext, .qcard .casebox, .qcard .given, .sp-out, .qcard .tx');
+  if (!zone || e.target.closest('button, input, textarea, a')) return;
+  let node, off;
+  if (document.caretPositionFromPoint) { const p = document.caretPositionFromPoint(e.clientX, e.clientY); if (p) { node = p.offsetNode; off = p.offset; } }
+  else if (document.caretRangeFromPoint) { const r = document.caretRangeFromPoint(e.clientX, e.clientY); if (r) { node = r.startContainer; off = r.startOffset; } }
+  if (!node || node.nodeType !== 3) return;
+  const txt = node.textContent; const re = /[−-]?\d+(?:[.,]\d+)?/g; let m;
+  while ((m = re.exec(txt))) { if (off >= m.index && off <= m.index + m[0].length) { const v = m[0].replace('−', '-'); window.calcInsert(v); toastQ('➕ ' + v + ' → calculator'); e.preventDefault(); return; } }
+}, true);
+
+// ---------- review now / continue / goal ----------
+function reviewIds() {
+  const due = dueMistakes(); const bm = Object.keys(S.bm || {}).filter(id => ALLQ[id]);
+  const wrong = Object.entries(S.q).filter(([id, r]) => ALLQ[id] && r.last != null && r.last < 1).sort((a, b) => (a[1].at || 0) - (b[1].at || 0)).map(([id]) => id);
+  return [...new Set([...due, ...bm, ...wrong])].filter(id => ALLQ[id] && !ALLQ[id].nokey).slice(0, 20);
+}
+function continueInfo() {
+  if (S.run && !S.run.done) { const ex = EXAMS.find(e => e.id === S.run.id); if (ex) return [`Exam in progress: ${ex.title} (question ${S.run.cur + 1}/${ex.items.length})`, `#exams/${ex.id}/exam`]; }
+  if (S.sess && S.sess.ids && S.sess.i < S.sess.ids.length) return [`${S.sess.label} · question ${S.sess.i + 1} of ${S.sess.ids.length}`, '#practice/run'];
+  if (S.last && S.last !== '#hub' && !/^#(more|profile|settings|plan)/.test(S.last)) return ['Last page: ' + decodeURIComponent(S.last.slice(1)).replace(/\//g, ' › '), S.last];
+  return ['Start with today\'s plan', '#plan'];
+}
+function answeredToday() { const t0 = ymd(Date.now()); let n = 0; Object.values(S.q).forEach(r => (r.hist || []).forEach(x => { if (ymd(x.t) === t0) n++; })); return n; }
+function studyStreak() { const days = new Set(Object.keys((S.g && S.g.days) || {})); Object.values(S.q).forEach(r => (r.hist || []).forEach(x => days.add(ymd(x.t)))); let d = new Date(); if (!days.has(ymd(d))) d.setDate(d.getDate() - 1); let n = 0; while (days.has(ymd(d))) { n++; d.setDate(d.getDate() - 1); } return n; }
+function goalCard() {
+  const u = UI(); const n = answeredToday(); const p = Math.min(1, n / u.goal); const r = 34, c = 2 * Math.PI * r; const st = studyStreak();
+  return h('div', { cls: 'card goal', style: 'align-self:start' }, h('div', { html: `<svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="${r}" fill="none" stroke="var(--line)" stroke-width="9"/><circle cx="42" cy="42" r="${r}" fill="none" stroke="${p >= 1 ? 'var(--ok)' : 'var(--accent)'}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c * p} ${c}" transform="rotate(-90 42 42)"/><text x="42" y="47" text-anchor="middle" font-size="17" font-weight="800" fill="currentColor">${n}</text></svg>` }),
+    h('div', { style: 'flex:1;min-width:160px' }, h('b', {}, p >= 1 ? '🎉 Daily goal reached!' : `Today: ${n} / ${u.goal} questions`), h('div', { cls: 'small muted' }, `🔥 Study streak: ${st} day${st === 1 ? '' : 's'} in a row`),
+      h('label', { cls: 'small muted', style: 'display:block;margin-top:6px' }, 'Daily goal ', h('select', { 'aria-label': 'Daily goal', onchange: e => { u.goal = +e.target.value; save(); route(); } }, [20, 30, 40, 60, 80, 100].map(v => h('option', { value: v, selected: v === u.goal }, v + ' questions'))))));
+}
+
+// ---------- study plan until exam ----------
+function weakTopics(k = 2) { return TOPICS.map(t => ({ t, s: topicStats(t.id) })).sort((a, b) => (a.s.done ? a.s.pct : -1 + a.s.cover) - (b.s.done ? b.s.pct : -1 + b.s.cover)).slice(0, k).map(x => x.t); }
+const PLAN = [
+  { date: '2026-12-14', title: 'Monday · after your Finance exam', note: 'Short evening (≈ 2 h). Don\'t start before you\'ve had a break after Finance.', tasks: [
+    ['19:00', 15, 'Read how the exam works: format, points split (T1-3 = 40, T4-6 = 60), aids, and what is <b>on</b> vs <b>not on</b> the formula sheet.', ['link', '#formulas', 'Formulas']],
+    ['19:15', 45, '<b>Topic 4 Regression</b> (biggest share of points): summary, then all topic questions. Use Teach me the moment you\'re unsure.', ['topic', 4]],
+    ['20:00', 40, '<b>Topic 5 Complications</b>: multicollinearity, dummies, moderation, mediation.', ['topic', 5]],
+    ['20:40', 20, '<b>Review now</b>: everything you got wrong tonight comes back once.', ['review']]] },
+  { date: '2026-12-15', title: 'Tuesday · Q&A day', note: 'Biggest study day. The official Q&A is 13:00-15:00 in A0.01: go, or watch the recording.', tasks: [
+    ['09:30', 60, '<b>Topic 6 Logistic regression</b>: summary + questions (odds ratios, −2LL, hit rate).', ['topic', 6]],
+    ['10:30', 75, '<b>Topics 1-3 refresh</b> (40% of points): PCA, one-way and factorial ANOVA, mixed.', ['mix', [1, 2, 3]]],
+    ['11:45', 20, 'Write your Q&A questions: open your bookmarks ☆ and the questions you still get wrong.', ['review']],
+    ['13:00', 120, '<b>Final exam Q&A</b>, 13:00-15:00, A0.01.', null],
+    ['15:30', 120, '<b>Mock exam A in exam mode</b> (2 h, timed, like Ans). No hints, only formulas + calculator.', ['link', '#exams/mA/exam', 'Start mock A']],
+    ['19:00', 45, 'Go through every mistake of mock A with the theory box + Teach me.', ['review']]] },
+  { date: '2026-12-16', title: 'Wednesday · morning QDA2, then Fundamentals of Psychology', note: 'QDA2 only in the morning. After lunch: switch to Fundamentals of Psychology for Thursday.', tasks: [
+    ['09:00', 120, '<b>Mock exam B in exam mode</b> (2 h).', ['link', '#exams/mB/exam', 'Start mock B']],
+    ['11:00', 45, 'Review mock B mistakes + drill your <b>two weakest topics</b>.', ['weak']],
+    ['11:45', 15, 'Check the <b>Repeat mistakes</b> list on Progress and fix one pattern.', ['link', '#progress', 'Progress']]] },
+  { date: '2026-12-17', title: 'Thursday · Fundamentals of Psychology exam', note: 'Your Psychology exam comes first. QDA2 only lightly in the evening (≈ 1 h). Sleep matters more than one more mock.', tasks: [
+    ['19:30', 30, '<b>Quick mock</b> (8 questions) in per-question mode.', ['link', '#exams/mQ/q/0', 'Quick mock']],
+    ['20:00', 20, 'Print or read your <b>cheat sheet</b>: your mistakes + weak formulas.', ['link', '#cheatsheet', 'Cheat sheet']],
+    ['20:20', 10, 'Pack: student ID, Casio fx-82MS 2nd edition with UvA logo, pens, water. Check your hall (East/West) in your invitation.', ['link', '#examday', 'Exam-day checklist']]] },
+  { date: '2026-12-18', title: 'Friday · QDA2 exam 12:00-14:00', note: 'No new material today. Calm warm-up only, then go.', tasks: [
+    ['09:00', 25, '<b>Exam-day mode</b>: top traps, aids and checklist.', ['link', '#examday', 'Exam-day mode']],
+    ['09:30', 20, 'Warm-up: 10 easy questions to get into the flow.', ['warm']],
+    ['10:45', 0, 'Leave for the World Fashion Center. Be there early.', null],
+    ['12:00', 120, '<b>Exam.</b> Read each question twice; for SPSS questions find the right table first. Good luck! 🍀', null]] }
+];
+function planAction(a) {
+  if (!a) return null;
+  const [k, v, l] = a;
+  if (k === 'link') return h('a', { cls: 'btn sm', href: v }, l + ' →');
+  if (k === 'topic') return h('button', { cls: 'btn sm', type: 'button', onclick: () => startSession(qOfTopic(v).map(q => q.id), 'Topic ' + v) }, `Start T${v} questions →`);
+  if (k === 'mix') return h('button', { cls: 'btn sm', type: 'button', onclick: () => { const ids = v.flatMap(t => qOfTopic(t).map(q => q.id)).sort(() => Math.random() - 0.5).slice(0, 24); startSession(ids, 'Topics ' + v.join(', ') + ' refresh'); } }, 'Start mixed set →');
+  if (k === 'review') return h('button', { cls: 'btn sm', type: 'button', onclick: () => { const ids = reviewIds(); if (!ids.length) return toast('Nothing to review yet'); startSession(ids, 'Review now'); } }, `Review now (${reviewIds().length}) →`);
+  if (k === 'weak') { const w = weakTopics(2); return h('button', { cls: 'btn sm', type: 'button', onclick: () => startSession(w.flatMap(t => qOfTopic(t.id).map(q => q.id)).sort(() => Math.random() - 0.5).slice(0, 20), 'Weakest topics: ' + w.map(t => 'T' + t.id).join(' + ')) }, `Drill ${w.map(t => 'T' + t.id).join(' + ')} →`); }
+  if (k === 'warm') return h('button', { cls: 'btn sm', type: 'button', onclick: () => startSession(QUESTIONS.filter(q => q.d === 1).sort(() => Math.random() - 0.5).slice(0, 10).map(q => q.id), 'Warm-up') }, 'Start warm-up →');
+  return null;
+}
+ROUTES.plan = (m) => {
+  const today = ymd(Date.now());
+  const all = PLAN.flatMap(d => d.tasks.map((_, i) => d.date + '#' + i)); const done = all.filter(k => S.plan2[k]).length;
+  m.append(h('h1', {}, '🗓️ Study plan until exam'), h('p', { cls: 'sub' }, 'Monday 14 Dec (after Finance) → Friday 18 Dec, 12:00. Built around the exam format (T1-3 = 40 pts, T4-6 = 60 pts), the Q&A on Tuesday and your Psychology exam on Thursday.'));
+  m.append(h('div', { cls: 'card row' }, h('div', { style: 'flex:1;min-width:200px' }, h('b', {}, `${done} / ${all.length} blocks done`), h('div', { cls: 'bar', style: 'margin-top:6px' }, h('i', { style: `width:${done / all.length * 100}%` }))), h('div', { cls: 'small muted', style: 'flex:2;min-width:240px' }, 'No plan can promise a pass. Doing every block, both full mocks in exam mode, and fixing each mistake with the theory box gives you the best possible shot. Times are suggestions: shift them as you like.')));
+  const w = weakTopics(2); m.append(h('div', { cls: 'key small' }, `Right now your weakest topics are ${w.map(t => `<b>T${t.id} ${t.short}</b>`).join(' and ')}: the plan's "weakest topics" blocks pick these automatically.`.replace(/<b>|<\/b>/g, '')));
+  PLAN.forEach(d => {
+    const past = d.date < today, isToday = d.date === today;
+    m.append(h('div', { cls: 'card planday' + (isToday ? ' today' : '') + (past ? ' past' : ''), id: 'plan-' + d.date },
+      h('div', { cls: 'row', style: 'justify-content:space-between' }, h('h2', { style: 'margin:0' }, d.title), isToday ? h('span', { cls: 'chip', style: 'background:var(--accent);color:#fff' }, 'today') : null),
+      h('p', { cls: 'small muted', style: 'margin:4px 0 10px' }, d.note),
+      h('div', { cls: 'list' }, d.tasks.map(([time, mins, text, act], i) => { const k = d.date + '#' + i; return h('div', { cls: 'it ptask' + (S.plan2[k] ? ' done' : '') },
+        h('input', { type: 'checkbox', checked: !!S.plan2[k], 'aria-label': 'Done', onchange: e => { S.plan2[k] = e.target.checked; save(); e.target.closest('.ptask').classList.toggle('done', e.target.checked); } }),
+        h('div', { cls: 'ptime' }, time, mins ? h('small', {}, mins + ' min') : null), h('div', { style: 'flex:1;min-width:180px', html: text }), planAction(act)); }))));
+  });
+  const el = $('#plan-' + today); if (el) setTimeout(() => el.scrollIntoView({ block: 'start', behavior: 'smooth' }), 60);
+};
+function planTodayCard() {
+  const today = ymd(Date.now()); const d = PLAN.find(x => x.date === today) || PLAN.find(x => x.date > today);
+  if (!d) return null;
+  const left = d.tasks.map((t, i) => [t, d.date + '#' + i]).filter(([, k]) => !S.plan2[k]);
+  return h('div', { cls: 'card' }, h('div', { cls: 'row', style: 'justify-content:space-between' }, h('h2', { style: 'margin:0' }, d.date === today ? '🗓️ Today in your plan' : '🗓️ Your plan starts ' + new Date(d.date).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' })), h('a', { cls: 'btn sm', href: '#plan' }, 'Full plan →')),
+    h('p', { cls: 'small muted', style: 'margin:4px 0 8px' }, d.title), left.length ? h('div', { cls: 'list' }, left.slice(0, 3).map(([[time, mins, text, act]]) => h('div', { cls: 'it' }, h('div', { cls: 'ptime' }, time), h('div', { style: 'flex:1', html: text }), planAction(act)))) : h('div', { cls: 'small' }, '✅ Everything for this day is done. Rest well.'));
+}
+
+// ---------- cheat sheet (printable) ----------
+function answerText(q) {
+  if (q.type === 'mc') return q.o[q.a][0];
+  if (q.type === 'multi') return q.o.filter(o => o[2]).map(o => o[0]).join(' · ');
+  if (q.type === 'num') return String(q.ans);
+  if (q.type === 'nums') return q.blanks.map(b => b[0] + ' = ' + b[1]).join(' · ');
+  if (q.type === 'fib') return q.acc.join(' · ');
+  return stripH(q.model || '').slice(0, 220);
+}
+ROUTES.cheatsheet = (m) => {
+  const wrong = Object.entries(S.q).filter(([id, r]) => ALLQ[id] && r.last != null && r.last < 1).map(([id]) => ALLQ[id]);
+  const w = weakTopics(2).map(t => t.id);
+  m.append(h('div', { cls: 'row noprint', style: 'justify-content:space-between' }, h('h1', {}, '🖨️ My cheat sheet'), h('button', { cls: 'btn pri', type: 'button', onclick: () => window.print() }, 'Print / save as PDF')));
+  m.append(h('p', { cls: 'sub noprint' }, 'Your current mistakes with the right answer and the rule, plus the formulas of your weakest topics. For studying the evening before; you can\'t bring it into the exam.'));
+  const sheet = h('div', { cls: 'cheat' }); m.append(sheet);
+  sheet.append(h('h2', {}, `Mistakes to fix (${wrong.length})`));
+  if (!wrong.length) sheet.append(h('p', { cls: 'muted' }, 'No wrong answers saved right now. 🎉'));
+  TOPICS.forEach(t => { const qs = wrong.filter(q => q.t === t.id); if (!qs.length) return; sheet.append(h('h3', {}, `T${t.id} ${t.name}`), h('ol', {}, qs.map(q => { const f = q.r && findSection(q.r); return h('li', {}, h('span', {}, stripH(q.q).slice(0, 170) + (stripH(q.q).length > 170 ? '…' : '')), h('div', {}, '→ ', h('b', { html: answerText(q) })), f && f.s.key ? h('div', { cls: 'small muted', html: f.s.key }) : null); }))); });
+  sheet.append(h('h2', {}, `Formulas: your weakest topics (T${w.join(', T')})`), h('table', { cls: 't' }, FORMULAS.filter(f => w.includes(f.t)).map(f => h('tr', {}, h('td', {}, h('b', {}, f.name)), h('td', { html: f.f }), h('td', { cls: 'small' }, f.sheet ? 'on sheet' : 'learn')))));
+};
+
+// ---------- exam-day mode ----------
+ROUTES.examday = (m) => {
+  const order = TOPICS.map(t => ({ t, s: topicStats(t.id) })).sort((a, b) => a.s.pct - b.s.pct).map(x => x.t.id);
+  const traps = order.flatMap(t => SUMMARY[t].filter(s => s.trap).map(s => [t, s])).slice(0, 10);
+  m.append(h('div', { cls: 'examday' }, h('div', { cls: 'ed-top' }, h('div', { style: 'font-size:46px' }, '🌅'), h('h1', { style: 'margin:6px 0' }, 'Exam day'), h('div', { cls: 'timer', id: 'edcd', style: 'color:var(--accent)' }, countdown()), h('p', { cls: 'sub' }, 'Breathe. You\'ve practised this. No new material today.')),
+    h('div', { cls: 'grid g2' },
+      h('div', { cls: 'card' }, h('h2', { style: 'margin-top:0' }, '📍 When and where'), h('p', {}, h('b', {}, 'Fri 18 Dec, 12:00-14:00')), h('p', {}, COURSE.exam.where), h('p', { cls: 'small muted' }, COURSE.exam.format)),
+      h('div', { cls: 'card' }, h('h2', { style: 'margin-top:0' }, '🎒 Checklist'), h('div', { cls: 'list' }, ['Student ID / campus card', 'Casio fx-82MS 2nd edition with UvA logo (or use the Ans calculator)', 'Pens', 'Water + something small to eat', 'Phone charged, then off and away during the exam', 'Know your hall: East or West (check your invitation)', 'Formula sheet is in Ans only: no paper copy'].map((x, i) => { const k = 'ed' + i; return h('label', { cls: 'it' }, h('input', { type: 'checkbox', checked: !!S.plan2[k], onchange: e => { S.plan2[k] = e.target.checked; save(); } }), x); })))),
+    h('h2', {}, '⚠️ Your top 10 traps (weakest topics first)'), h('div', { cls: 'card list' }, traps.map(([t, s], i) => h('div', { cls: 'it' }, h('b', {}, (i + 1) + '.'), h('span', { cls: 'chip t', style: `background:${TOP[t].color}` }, 'T' + t), h('div', { style: 'flex:1' }, h('div', { cls: 'small muted' }, s.h), h('div', { html: s.trap }))))),
+    h('div', { cls: 'row', style: 'margin-top:12px' }, h('button', { cls: 'btn pri', type: 'button', onclick: () => startSession(QUESTIONS.filter(q => q.d === 1).sort(() => Math.random() - 0.5).slice(0, 10).map(q => q.id), 'Warm-up') }, '☀️ 10-question warm-up'), h('a', { cls: 'btn', href: '#formulas' }, '∑ Formula sheet'), h('a', { cls: 'btn', href: '#cheatsheet' }, '🖨️ My cheat sheet'))));
+  const iv = setInterval(() => { const el = $('#edcd'); if (!el) clearInterval(iv); else el.textContent = countdown(); }, 30000);
+};
+
+// ---------- mistake patterns (Progress) ----------
+function mistakePatterns() {
+  const by = {};
+  Object.entries(S.q).forEach(([id, r]) => { const q = ALLQ[id]; if (!q || !q.c || !LESSONS[q.c]) return; const o = by[q.c] || (by[q.c] = { c: q.c, n: 0, now: 0, q }); (r.hist || []).forEach(x => { if (x.s < 1) o.n++; }); if (r.last != null && r.last < 1) o.now++; });
+  return Object.values(by).filter(o => o.n >= 2).sort((a, b) => b.now - a.now || b.n - a.n);
+}
+function patternsCard() {
+  const P = mistakePatterns();
+  return h('div', {}, h('h2', {}, '🔎 Repeat mistakes'), P.length ? h('div', { cls: 'card list' }, P.slice(0, 8).map(o => { const L = LESSONS[o.c]; const f = o.q.r && findSection(o.q.r); const ids = similarIds(o.q).concat([o.q.id]).slice(0, 10); return h('div', { cls: 'it', style: 'align-items:flex-start' },
+    h('span', { cls: 'chip t', style: `background:${TOP[L.t].color}` }, 'T' + L.t), h('div', { style: 'flex:1;min-width:200px' }, h('b', {}, stripH(L.title)), h('div', { cls: 'small' }, `${o.n} wrong answer${o.n === 1 ? '' : 's'} so far · ${o.now} question${o.now === 1 ? '' : 's'} still wrong`), f && f.s.trap ? h('div', { cls: 'small muted', html: 'Likely trap: ' + f.s.trap }) : null),
+    h('div', { cls: 'row' }, h('button', { cls: 'btn sm', type: 'button', onclick: () => openTeach(o.q, true) }, '🎓 Lesson'), h('button', { cls: 'btn sm pri', type: 'button', onclick: () => startSession(ids, 'Fix: ' + stripH(L.title)) }, 'Practise →'))); })) : h('div', { cls: 'card small muted' }, 'No repeat mistakes yet. Concepts you get wrong twice or more show up here, with the lesson and a practice set.'));
+}
 
 // =====================================================================
 // GAME LAYER: XP, ranks, combos, achievements, profile, calculator,
@@ -1193,26 +1543,65 @@ function meterVisible() {
   const simOpen = /^#exams\/[^/]+\/exam/.test(hsh) && S.run && !S.run.done;
   return !!CUR && !simOpen && !/^#exams\/[^/]+\/exam/.test(hsh);
 }
+function meterStyle() { const st = UI().meter.style; return st || (innerWidth <= 860 ? 'compact' : 'full'); }
+function placeMeter() {
+  if (!meterEl) return; const M = UI().meter;
+  meterEl.style.setProperty('--ms', M.scale || 1);
+  if (M.x == null) { meterEl.style.left = ''; meterEl.style.top = ''; meterEl.style.bottom = ''; return; }
+  const r = meterEl.getBoundingClientRect(); const W = innerWidth, H = innerHeight;
+  const x = clamp(M.x, 4, Math.max(4, W - r.width - 4)), y = clamp(M.y, 4, Math.max(4, H - r.height - 4));
+  meterEl.style.left = x + 'px'; meterEl.style.top = y + 'px'; meterEl.style.bottom = 'auto';
+}
 function buildMeter() {
-  meterEl = h('div', { cls: 'meter', 'aria-live': 'polite' });
+  meterEl = h('div', { cls: 'meter', 'aria-live': 'polite', title: 'Drag to move · corner to resize · ⚙ for style' });
   document.body.append(meterEl);
+  let drag = null;
+  meterEl.addEventListener('pointerdown', e => {
+    if (e.target.closest('button, .m-menu')) return;
+    const r = meterEl.getBoundingClientRect(); const M = UI().meter;
+    if (e.target.closest('.m-rs')) drag = { mode: 'rs', x0: e.clientX, y0: e.clientY, s0: M.scale || 1, w0: r.width / (M.scale || 1) };
+    else drag = { mode: 'mv', dx: e.clientX - r.left, dy: e.clientY - r.top };
+    meterEl.setPointerCapture(e.pointerId); meterEl.classList.add('dragging'); e.preventDefault();
+  });
+  meterEl.addEventListener('pointermove', e => {
+    if (!drag) return; const M = UI().meter;
+    if (drag.mode === 'mv') { M.x = e.clientX - drag.dx; M.y = e.clientY - drag.dy; }
+    else { const r = meterEl.getBoundingClientRect(); if (M.x == null) { M.x = r.left; M.y = r.top; } M.scale = clamp(drag.s0 + ((e.clientX - drag.x0) + (e.clientY - drag.y0)) / (drag.w0 * 1.4), 0.6, 2); }
+    placeMeter();
+  });
+  const end = () => { if (drag) { drag = null; meterEl.classList.remove('dragging'); save(); } };
+  meterEl.addEventListener('pointerup', end); meterEl.addEventListener('pointercancel', end);
+  addEventListener('resize', () => placeMeter());
+}
+function meterMenu() {
+  const u = UI(); const old = meterEl.querySelector('.m-menu'); if (old) { old.remove(); return; }
+  const menu = h('div', { cls: 'm-menu', role: 'menu' }, h('div', { cls: 'small muted' }, 'Display style'),
+    [['full', 'Full card'], ['compact', 'Compact pill'], ['mini', 'Mini badge'], ['hidden', 'Hide (Settings to show)']].map(([v, l]) => h('button', { type: 'button', role: 'menuitemradio', 'aria-checked': meterStyle() === v, cls: meterStyle() === v ? 'on' : '', onclick: () => { u.meter.style = v; save(); drawMeter(); if (v === 'hidden') toast('Combo meter hidden. Show it again in Settings → Reading and layout.'); } }, l)),
+    h('div', { cls: 'small muted', style: 'margin-top:6px' }, 'Size'), h('input', { type: 'range', min: '0.6', max: '2', step: '0.05', value: u.meter.scale || 1, 'aria-label': 'Meter size', oninput: e => { u.meter.scale = +e.target.value; placeMeter(); }, onchange: () => save() }),
+    h('button', { type: 'button', onclick: () => { u.meter = { x: null, y: null, scale: 1, style: u.meter.style }; save(); drawMeter(); } }, '↺ Reset position'));
+  meterEl.append(menu);
+  const r = menu.getBoundingClientRect(); if (r.top < 4) menu.classList.add('down'); if (r.right > innerWidth - 4) menu.classList.add('right');
 }
 function drawMeter() {
   if (!meterEl || !document.body.contains(meterEl)) buildMeter();
   const g = G(); const c = g.combo; const L = lvlOf(c); const col = L < 0 ? 'var(--muted)' : COMBO[L][3]; const nxt = COMBO.find(x => x[0] > c);
   const prevAt = L < 0 ? 0 : COMBO[L][0];
   const skin = g.w.eq.skin; const ico = g.w.eq.icon || '🔥';
-  meterEl.className = 'meter' + (skin ? ' sk-' + skin : '') + (L >= 2 ? ' lv-fire' : '') + (L >= 4 ? ' lv-leg' : '') + (meterVisible() ? '' : ' hidden');
+  const ms = meterStyle();
+  meterEl.className = 'meter ms-' + ms + (skin ? ' sk-' + skin : '') + (L >= 2 ? ' lv-fire' : '') + (L >= 4 ? ' lv-leg' : '') + (meterVisible() && ms !== 'hidden' ? '' : ' hidden');
   meterEl.style.setProperty('--mc', col);
   meterEl.innerHTML = '';
   meterEl.append(
     h('div', { cls: 'm-top' }, h('span', { cls: 'm-flame' + (L >= 2 ? ' flick' : '') }, ico), h('span', { cls: 'm-num' }, String(c)), h('span', { cls: 'm-mult' }, '×' + multOf(c)),
-      h('button', { cls: 'm-snd', type: 'button', title: 'Sound on/off', 'aria-label': 'Toggle combo sound', onclick: () => { g.sound = !g.sound; save(); drawMeter(); } }, g.sound ? '🔊' : '🔇')),
+      h('button', { cls: 'm-snd', type: 'button', title: 'Sound on/off', 'aria-label': 'Toggle combo sound', onclick: () => { g.sound = !g.sound; save(); drawMeter(); } }, g.sound ? '🔊' : '🔇'),
+      h('button', { cls: 'm-snd m-cfg', type: 'button', title: 'Style and size', 'aria-label': 'Combo meter style and size', onclick: () => meterMenu() }, '⚙')),
     h('div', { cls: 'm-lbl' }, L >= 0 ? COMBO[L][2] : 'Combo'),
     h('div', { cls: 'bar m-bar' }, h('i', { style: `width:${nxt ? (c - prevAt) / (nxt[0] - prevAt) * 100 : 100}%;background:${col}` })),
     h('div', { cls: 'm-sub' }, nxt ? `${nxt[0] - c} more for ×${nxt[1]}` : 'Max multiplier ×3'),
     h('div', { cls: 'm-sub m-s2' }, h('b', { cls: 'm-sess' }, `+${sessXP} XP`), ' this session'),
-    h('div', { cls: 'm-sub muted m-x' }, `best ever ${g.best} · best now ${sessBest}`));
+    h('div', { cls: 'm-sub muted m-x' }, `best ever ${g.best} · best now ${sessBest}`),
+    h('div', { cls: 'm-rs', 'aria-hidden': 'true', title: 'Drag to resize' }));
+  placeMeter();
 }
 function meterFx(out, before) {
   drawMeter(); const g = G(); if (!meterVisible()) return;
@@ -1561,7 +1950,7 @@ function calcInit() {
   const pad = h('div', { cls: 'cpad' }, K2.map(([l, v]) => h('button', { type: 'button', cls: 'cb' + (/^[0-9,]$/.test(l) ? ' num' : /^[÷×−+]$/.test(l) ? ' op' : ' fn'), onclick: () => insert(v) }, l)), degB,
     h('button', { type: 'button', cls: 'cb fn', onclick: () => { inp.value = ''; justEval = false; upd(); inp.focus(); } }, 'AC'), h('button', { type: 'button', cls: 'cb fn', onclick: () => { inp.value = inp.value.slice(0, -1); justEval = false; upd(); inp.focus(); } }, '⌫'), h('button', { type: 'button', cls: 'cb eq', onclick: equals }, '='));
   const bar = h('div', { cls: 'cbar' }, h('b', {}, '🧮 Calculator'), h('span', { cls: 'small muted', style: 'margin-left:6px' }, 'Alt+C'), h('button', { type: 'button', cls: 'cx', 'aria-label': 'Close calculator', onclick: () => toggleCalc(false) }, '×'));
-  const win = h('div', { cls: 'calc', role: 'dialog', 'aria-label': 'Scientific calculator' }, bar, h('div', { cls: 'cscreen' }, inp, prev), hist, pad);
+  const win = h('div', { cls: 'calc', role: 'dialog', 'aria-label': 'Scientific calculator' }, bar, h('div', { cls: 'cscreen' }, inp, prev), hist, pad, h('div', { cls: 'ctip' }, 'Tip: click a number in the question to type it here'));
   document.body.append(win);
   // drag
   let dr = null;
@@ -1571,7 +1960,8 @@ function calcInit() {
   const place = () => { const W = innerWidth, H = innerHeight; C.w = clamp(C.w || 300, 240, Math.max(240, W - 8)); C.h = clamp(C.h || 430, 300, Math.max(300, H - 8)); win.style.width = C.w + 'px'; win.style.height = C.h + 'px'; if (C.x == null) { C.x = W - C.w - 20; C.y = H - C.h - 80; } C.x = clamp(C.x, 4, Math.max(4, W - C.w - 4)); C.y = clamp(C.y, 4, Math.max(4, H - C.h - 4)); win.style.left = C.x + 'px'; win.style.top = C.y + 'px'; };
   new ResizeObserver(() => { if (win.style.display === 'none' || !win.offsetWidth) return; const w2 = win.offsetWidth, h2 = win.offsetHeight; if (Math.abs(w2 - C.w) > 2 || Math.abs(h2 - C.h) > 2) { C.w = w2; C.h = h2; save(); } }).observe(win);
   addEventListener('resize', () => { if (C.open) place(); });
-  window.toggleCalc = (on) => { C.open = on == null ? !C.open : on; win.style.display = C.open ? 'flex' : 'none'; if (C.open) { place(); inp.focus(); } save(); };
+  window.calcInsert = (txt) => { if (!C.open) toggleCalc(true); insert(txt); };
+  window.toggleCalc = (on) => { C.open = on == null ? !C.open : on; win.style.display = C.open ? 'flex' : 'none'; document.body.classList.toggle('calc-open', C.open); if (C.open) { place(); inp.focus(); } save(); };
   drawHist(); win.style.display = 'none'; if (C.open) toggleCalc(true);
   applyCosmetics();
 }
@@ -1585,6 +1975,8 @@ function shell2() {
   side.insertBefore(prof, moreHdr.nextSibling);
   if (G().found) { side.append(h('div', { cls: 'navgroup gx' }, 'Easter egg')); [['casino', '🎰', 'Casino'], ['market', '📈', 'Market'], ['shop', '🛍️', 'Shop']].forEach(([r, i, l]) => side.append(h('a', { href: '#' + r, 'data-r': r, cls: 'gx' }, h('span', { cls: 'ico' }, i), l))); }
   if (!$('#rankchip')) { const c = h('div', { id: 'rankchip' }); $('.side .brand').after(c); }
+  if (!$('#qtools')) { const u = UI(); const sz = [0.9, 1, 1.12, 1.25]; const step = d => { const i = clamp(sz.indexOf(u.zoom) + d, 0, 3); u.zoom = sz[i < 0 ? 1 : i]; save(); applyUI(); };
+    $('#rankchip').after(h('div', { id: 'qtools', cls: 'qtools' }, h('button', { type: 'button', title: 'Smaller text', 'aria-label': 'Smaller text', onclick: () => step(-1) }, 'A−'), h('button', { type: 'button', title: 'Larger text', 'aria-label': 'Larger text', onclick: () => step(1) }, 'A+'), h('button', { type: 'button', title: 'Focus mode: hide the menu', onclick: () => { u.focus = true; save(); applyUI(); } }, '⤢ Focus'), h('button', { type: 'button', title: 'Side panel (S)', onclick: () => togglePanel() }, '◧ Panel'))); }
   sideChip();
   const cur = (location.hash.slice(1).split('/')[0]) || 'hub'; document.querySelectorAll('[data-r]').forEach(a => a.classList.toggle('on', a.dataset.r === cur));
 }
@@ -1595,9 +1987,10 @@ function gameBoot() { G(); shell2(); calcInit(); drawMeter(); applyCosmetics(); 
 setTheme(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', setTheme);
 shell();
 gameBoot();
+applyUI();
 window.addEventListener('hashchange', route);
 route();
-window.__QDA2 = { G: () => G(), price, calcEval, rankIdx, THRESH, ACH, gameAnswer, betWins, S: () => S, QUIZZES, LIB, ALLQ, EXAMS, examScore, grade, record, save };
+window.__QDA2 = { UI: () => UI(), reviewIds, mistakePatterns, studyStreak, answeredToday, PLAN, G: () => G(), price, calcEval, rankIdx, THRESH, ACH, gameAnswer, betWins, S: () => S, QUIZZES, LIB, ALLQ, EXAMS, examScore, grade, record, save };
 })();
 
 </script></body></html>
